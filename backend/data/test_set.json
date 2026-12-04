@@ -1,0 +1,16 @@
+[
+  {"kelantan": "Gapo demo buat?", "standard": "Apa awak buat?", "verified": false},
+  {"kelantan": "Sapo nok gi?", "standard": "Siapa hendak pergi?", "verified": false},
+  {"kelantan": "Bilo demo nok kelik?", "standard": "Bila awak hendak balik?", "verified": false},
+  {"kelantan": "Demo doh make gapo?", "standard": "Awak sudah makan apa?", "verified": false},
+  {"kelantan": "Ambo toksoh gi hari ni.", "standard": "Saya tak usah pergi hari ini.", "verified": false},
+  {"kelantan": "Guano stato demo?", "standard": "Bagaimana keadaan awak?", "verified": false},
+  {"kelantan": "Jange lupo jago diri.", "standard": "Jangan lupa jaga diri.", "verified": false},
+  {"kelantan": "Umoh ni beso sngat.", "standard": "Rumah ini besar sangat.", "verified": false},
+  {"kelantan": "Aye deke denge merket, mura.", "standard": "ayam dekat dengan pasar, murah.", "verified": false},
+  {"kelantan": "Kawe lapo sngat, nok make nasi berlauk.", "standard": "Saya lapar sangat, hendak makan nasi berlauk.", "verified": false},
+  {"kelantan": "Pitu tu dok tutup doh.", "standard": "Pintu itu tidak tutup sudah.", "verified": false},
+  {"kelantan": "Ore Kelate kecek baso Loghat, ore luwi dok dopar.", "standard": "Orang kelantan bercakap bahasa Loghat, orang luar tidak faham.", "verified": false},
+  {"kelantan": "Dok royak kito bakpo demo dok jupo.", "standard": "Tidak beritahu kita kenapa awak tidak jumpa.", "verified": false},
+  {"kelantan": "Bulih baco buku ni, tapi susoh sikit.", "standard": "Boleh baca buku ini, tetapi susah sedikit.", "verified": false}
+]
