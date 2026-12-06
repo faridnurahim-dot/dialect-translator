@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#D90000" />
+<title>Kelantanese ⇄ Malay Translator</title>
+<link rel="manifest" href="/static/manifest.json" />
+<link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/static/style.css?v=2" />
+</head>
+<body>
+<div class="phone" id="app">
+
+  <!-- ============ VOICE SCREEN ============ -->
+  <section class="screen" id="screen-voice">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-history" aria-label="History" title="History">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-theme-voice" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7 8.5 8.5 0 1 0 20.3 14.6Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+      </button>
+    </header>
+
+    <div class="langbar">
+      <span class="lang-label" id="voice-src-label">Kelantan</span>
+      <button class="swap-circle" id="btn-voice-swap" aria-label="Swap languages" title="Swap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M14 3.5 17.5 7 14 10.5"/><path d="M20 17H7M10 13.5 6.5 17l3.5 3.5"/></svg>
+      </button>
+      <span class="lang-label" id="voice-tgt-label">Standard Malay</span>
+    </div>
+
+    <div class="split-cards">
+      <div class="tcard half">
+        <div class="tcard-label" id="voice-card-src-label">KELANTAN</div>
+        <div class="tcard-text" id="voice-src-text">&nbsp;</div>
+        <div class="tcard-actions">
+          <button class="mini-btn" data-copy="voice-src-text" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+          <button class="mini-btn" data-speak="voice-src-text" data-lang="src" aria-label="Play audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></svg></button>
+        </div>
+      </div>
+      <div class="tcard half">
+        <div class="tcard-label" id="voice-card-tgt-label">STANDARD MALAY</div>
+        <div class="tcard-text" id="voice-tgt-text">&nbsp;</div>
+        <div class="tcard-actions">
+          <button class="mini-btn" data-copy="voice-tgt-text" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+          <button class="mini-btn" data-speak="voice-tgt-text" data-lang="tgt" aria-label="Play audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="voice-area">
+      <button class="mic-big" id="btn-mic" aria-label="Speak">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
+      </button>
+      <div class="mic-hint" id="mic-hint">Tap to speak Kelantanese</div>
+    </div>
+
+    <nav class="navbar">
+      <button class="nav-btn" id="nav-voice" aria-label="Voice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+      </button>
+      <button class="nav-btn" id="nav-chat" aria-label="Chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ============ CHAT SCREEN ============ -->
+  <section class="screen" id="screen-chat" hidden>
+    <header class="topbar">
+      <button class="icon-btn" id="btn-history-chat" aria-label="History" title="History">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      </button>
+      <button class="icon-btn" id="btn-theme-chat" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7 8.5 8.5 0 1 0 20.3 14.6Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+      </button>
+    </header>
+
+    <div class="chat-cards">
+      <div class="tcard">
+        <div class="tcard-label" id="chat-card-src-label">KELANTAN</div>
+        <div class="tcard-text" id="chat-src-text">&nbsp;</div>
+        <div class="tcard-actions">
+          <button class="mini-btn" data-copy="chat-src-text" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+          <button class="mini-btn" data-speak="chat-src-text" data-lang="src" aria-label="Play audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></svg></button>
+        </div>
+        <button class="swap-float" id="btn-chat-swap" aria-label="Swap languages" title="Swap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M14 3.5 17.5 7 14 10.5"/><path d="M20 17H7M10 13.5 6.5 17l3.5 3.5"/></svg>
+        </button>
+      </div>
+      <div class="tcard">
+        <div class="tcard-label" id="chat-card-tgt-label">STANDARD MALAY</div>
+        <div class="tcard-text" id="chat-tgt-text">&nbsp;</div>
+        <div class="tcard-actions">
+          <button class="mini-btn" data-copy="chat-tgt-text" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+          <button class="mini-btn" data-speak="chat-tgt-text" data-lang="tgt" aria-label="Play audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></svg></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="inputbar">
+      <input type="text" id="chat-input" autocomplete="off" placeholder="Type Kelantanese..." />
+      <button class="submit-btn" id="btn-send" aria-label="Translate">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+      </button>
+    </div>
+
+    <nav class="navbar">
+      <button class="nav-btn" id="nav-voice-2" aria-label="Voice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+      </button>
+      <button class="nav-btn" id="nav-chat-2" aria-label="Chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ============ HISTORY SCREEN ============ -->
+  <section class="screen" id="screen-history" hidden>
+    <header class="topbar history-topbar">
+      <button class="icon-btn" id="btn-back" aria-label="Back" title="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5.5 8.5 12l6.5 6.5"/></svg>
+      </button>
+      <h1 class="history-title">History</h1>
+      <button class="icon-btn" id="btn-clear" aria-label="Clear all" title="Clear all">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></svg>
+      </button>
+    </header>
+    <div class="history-feed" id="history-feed"></div>
+    <nav class="navbar">
+      <button class="nav-btn" id="nav-voice-3" aria-label="Voice">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>
+      </button>
+      <button class="nav-btn" id="nav-chat-3" aria-label="Chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5Z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>
+      </button>
+    </nav>
+  </section>
+
+  <div class="toast" id="toast" hidden></div>
+</div>
+
+<script src="/static/app.js?v=2"></script>
+</body>
+</html>

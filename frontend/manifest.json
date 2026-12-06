@@ -1,0 +1,12 @@
+{
+  "name": "Kelantanese Translator",
+  "short_name": "Kelantan",
+  "description": "Bidirectional Kelantanese Dialect <-> Standard Malay translator",
+  "start_url": "/app",
+  "display": "standalone",
+  "background_color": "#D90000",
+  "theme_color": "#D90000",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

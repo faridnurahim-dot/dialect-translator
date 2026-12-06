@@ -1,0 +1,426 @@
+/* app.js - Kelantanese <-> Standard Malay translator frontend.
+   Talks to the FastAPI backend (same origin when served at /app). */
+
+const API = {
+  translate: (text, direction) =>
+    fetch("/api/translate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, direction }),
+    }).then(r => {
+      if (!r.ok) throw new Error("Translate failed (" + r.status + ")");
+      return r.json();
+    }),
+  history: () => fetch("/api/history").then(r => r.json()),
+  addHistory: (entry) =>
+    fetch("/api/history", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(entry),
+    }).then(r => r.json()),
+  deleteHistory: (id) => fetch("/api/history/" + id, { method: "DELETE" }),
+  getTheme: (clientId) =>
+    fetch("/api/settings/theme?client_id=" + encodeURIComponent(clientId)).then(r => r.json()),
+  setTheme: (clientId, theme) =>
+    fetch("/api/settings/theme", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ client_id: clientId, theme }),
+    }),
+};
+
+/* ---------- State ---------- */
+const state = {
+  kelToStd: true, // direction of the current view
+  screen: "voice", // voice | chat | history
+  returnScreen: "voice",
+  listening: false,
+  lastVoice: null, // { sourceLang, targetLang, sourceText, targetText }
+};
+
+const CLIENT_ID = (() => {
+  let id = localStorage.getItem("client_id");
+  if (!id) {
+    id = "c_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    localStorage.setItem("client_id", id);
+  }
+  return id;
+})();
+
+const $ = (sel) => document.querySelector(sel);
+const LANGS = {
+  kelantan: { name: "Kelantan", upper: "KELANTAN" },
+  standard: { name: "Standard Malay", upper: "STANDARD MALAY" },
+};
+const srcLang = () => (state.kelToStd ? "kelantan" : "standard");
+const tgtLang = () => (state.kelToStd ? "standard" : "kelantan");
+
+/* ---------- Theme ---------- */
+function applyTheme(theme, persist) {
+  document.documentElement.dataset.theme = theme;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = theme === "dark" ? "#0D0D0F" : "#D90000";
+  localStorage.setItem("theme", theme);
+  if (persist) API.setTheme(CLIENT_ID, theme).catch(() => {});
+}
+
+function initTheme() {
+  const saved = localStorage.getItem("theme");
+  if (saved) {
+    applyTheme(saved, false);
+    API.getTheme(CLIENT_ID)
+      .then((r) => { if (r.theme && r.theme !== saved) applyTheme(r.theme, false); })
+      .catch(() => {});
+  } else {
+    API.getTheme(CLIENT_ID)
+      .then((r) => applyTheme(r.theme || "light", false))
+      .catch(() => applyTheme("light", false));
+  }
+  for (const id of ["btn-theme-voice", "btn-theme-chat"]) {
+    document.getElementById(id).addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(next, true);
+    });
+  }
+}
+
+/* ---------- Screen navigation ---------- */
+const screens = {
+  voice: $("#screen-voice"),
+  chat: $("#screen-chat"),
+  history: $("#screen-history"),
+};
+
+function showScreen(name) {
+  for (const [key, el] of Object.entries(screens)) el.hidden = key !== name;
+  state.screen = name;
+  if (name === "history") loadHistory();
+  if (name !== "history") state.returnScreen = name;
+  updateNav();
+}
+
+function updateNav() {
+  const active = state.screen === "history" ? state.returnScreen : state.screen;
+  const pairs = [
+    ["nav-voice", "voice"], ["nav-chat", "chat"],
+    ["nav-voice-2", "voice"], ["nav-chat-2", "chat"],
+    ["nav-voice-3", "voice"], ["nav-chat-3", "chat"],
+  ];
+  for (const [id, name] of pairs) {
+    document.getElementById(id).classList.toggle("active", name === active);
+  }
+}
+
+/* ---------- Labels / placeholders ---------- */
+function refreshLabels() {
+  const s = LANGS[srcLang()], t = LANGS[tgtLang()];
+  $("#voice-src-label").textContent = s.name;
+  $("#voice-tgt-label").textContent = t.name;
+  $("#voice-card-src-label").textContent = s.upper;
+  $("#voice-card-tgt-label").textContent = t.upper;
+  $("#chat-card-src-label").textContent = s.upper;
+  $("#chat-card-tgt-label").textContent = t.upper;
+  $("#mic-hint").textContent = state.listening
+    ? "Listening..."
+    : "Tap to speak " + s.name;
+  $("#chat-input").placeholder = "Type " + s.name + "...";
+}
+
+/* ---------- Toast ---------- */
+let toastTimer = null;
+function toast(msg) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => (el.hidden = true), 1600);
+}
+
+/* ---------- TTS ---------- */
+let currentSpeakBtn = null;
+function speak(text, btn) {
+  if (!("speechSynthesis" in window)) {
+    toast("Speech not supported");
+    return;
+  }
+  speechSynthesis.cancel();
+  if (currentSpeakBtn) currentSpeakBtn.classList.remove("speaking");
+
+  const u = new SpeechSynthesisUtterance(text);
+  const voices = speechSynthesis.getVoices();
+  const msVoice =
+    voices.find((v) => v.lang?.toLowerCase() === "ms-my") ||
+    voices.find((v) => v.lang?.toLowerCase().startsWith("ms"));
+  if (msVoice) u.voice = msVoice;
+  u.lang = msVoice ? msVoice.lang : "ms-MY";
+  u.rate = 0.95;
+
+  if (btn) {
+    btn.classList.add("speaking");
+    currentSpeakBtn = btn;
+    u.onend = u.onerror = () => btn.classList.remove("speaking");
+  }
+  speechSynthesis.speak(u);
+}
+
+document.addEventListener("click", (e) => {
+  const copyBtn = e.target.closest("[data-copy]");
+  if (copyBtn) {
+    const text = document.getElementById(copyBtn.dataset.copy).textContent.trim();
+    if (!text) return toast("Nothing to copy");
+    navigator.clipboard.writeText(text)
+      .then(() => toast("Copied!"))
+      .catch(() => toast("Copy failed"));
+    return;
+  }
+  const speakBtn = e.target.closest("[data-speak]");
+  if (speakBtn) {
+    const text = document.getElementById(speakBtn.dataset.speak).textContent.trim();
+    if (!text) return toast("Nothing to play");
+    speak(text, speakBtn);
+  }
+});
+
+/* ---------- Translation flow ---------- */
+async function doTranslate(text, target) {
+  // target: { srcEl, tgtEl } elements to fill
+  target.srcEl.textContent = text;
+  target.tgtEl.textContent = "";
+  const btn = $("#btn-send");
+  btn.disabled = true;
+  btn.classList.add("loading");
+  try {
+    const res = await API.translate(text, state.kelToStd ? "kel_to_std" : "std_to_kel");
+    target.tgtEl.textContent = res.translation;
+    saveHistory(text, res.translation);
+  } catch (err) {
+    target.tgtEl.textContent = "";
+    toast("Translation failed — is the server running?");
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove("loading");
+  }
+}
+
+async function saveHistory(sourceText, targetText) {
+  const entry = {
+    source_lang: srcLang(),
+    target_lang: tgtLang(),
+    source_text: sourceText,
+    target_text: targetText,
+  };
+  state.lastVoice = entry; // used when a history item is tapped later
+  try {
+    await API.addHistory(entry);
+  } catch { /* offline: skip */ }
+}
+
+/* ---------- Voice screen: mic (Web Speech API) ---------- */
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recog = null;
+
+function startListening() {
+  if (!SpeechRec) {
+    toast("Voice input needs Chrome/Edge");
+    return;
+  }
+  recog = new SpeechRec();
+  recog.lang = "ms-MY";
+  recog.interimResults = false;
+  recog.maxAlternatives = 3;
+
+  recog.onstart = () => {
+    state.listening = true;
+    $("#btn-mic").classList.add("listening");
+    refreshLabels();
+  };
+  recog.onerror = (e) => {
+    state.listening = false;
+    $("#btn-mic").classList.remove("listening");
+    refreshLabels();
+    if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+      toast("Microphone blocked — allow access in browser settings");
+    } else if (e.error !== "aborted") {
+      toast("Mic error: " + e.error);
+    }
+  };
+  recog.onend = () => {
+    state.listening = false;
+    $("#btn-mic").classList.remove("listening");
+    refreshLabels();
+  };
+  recog.onresult = (ev) => {
+    const text = ev.results[0][0].transcript.trim();
+    if (!text) return;
+    $("#voice-src-text").textContent = text;
+    $("#voice-tgt-text").textContent = "";
+    doTranslateVoice(text);
+  };
+
+  try {
+    recog.start();
+  } catch {
+    toast("Could not start microphone");
+  }
+}
+
+async function doTranslateVoice(text) {
+  try {
+    const res = await API.translate(text, state.kelToStd ? "kel_to_std" : "std_to_kel");
+    $("#voice-tgt-text").textContent = res.translation;
+    saveHistory(text, res.translation);
+  } catch {
+    toast("Translation failed — is the server running?");
+  }
+}
+
+function stopListening() {
+  if (recog) { try { recog.stop(); } catch {} }
+}
+
+$("#btn-mic").addEventListener("click", () => {
+  state.listening ? stopListening() : startListening();
+});
+
+/* ---------- Swaps ---------- */
+function swapVoice() {
+  // swap card contents too, since direction flipped
+  const src = $("#voice-src-text"), tgt = $("#voice-tgt-text");
+  const a = src.textContent, b = tgt.textContent;
+  state.kelToStd = !state.kelToStd;
+  // after swapping direction, previous target becomes new source
+  src.textContent = b && b !== "\u00A0" ? b : a;
+  tgt.textContent = "";
+  refreshLabels();
+}
+
+$("#btn-voice-swap").addEventListener("click", swapVoice);
+$("#btn-chat-swap").addEventListener("click", () => {
+  const src = $("#chat-src-text"), tgt = $("#chat-tgt-text");
+  const a = src.textContent.trim(), b = tgt.textContent.trim();
+  state.kelToStd = !state.kelToStd;
+  if (b) {
+    // re-translate the previous result in the opposite direction
+    src.textContent = b;
+    tgt.textContent = "";
+    doTranslate(b, { srcEl: src, tgtEl: tgt });
+  }
+  refreshLabels();
+});
+
+/* ---------- Chat submit ---------- */
+$("#btn-send").addEventListener("click", submitChat);
+$("#chat-input").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") submitChat();
+});
+
+function submitChat() {
+  const input = $("#chat-input");
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = "";
+  doTranslate(text, { srcEl: $("#chat-src-text"), tgtEl: $("#chat-tgt-text") });
+}
+
+/* ---------- History ---------- */
+function relTime(iso) {
+  const then = new Date(iso).getTime();
+  if (isNaN(then)) return "";
+  const mins = Math.floor((Date.now() - then) / 60000);
+  if (mins < 1) return "Just now";
+  if (mins < 60) return mins + " min ago";
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return hrs + (hrs === 1 ? " hour ago" : " hours ago");
+  const days = Math.floor(hrs / 24);
+  if (days === 1) return "Yesterday";
+  if (days < 7) return days + " days ago";
+  return new Date(iso).toLocaleDateString();
+}
+
+const trashSVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/></svg>';
+
+async function loadHistory() {
+  const feed = $("#history-feed");
+  feed.innerHTML = '<div class="history-empty">Loading...</div>';
+  let items = [];
+  try {
+    items = await API.history();
+  } catch {
+    feed.innerHTML = '<div class="history-empty">Could not load history.</div>';
+    return;
+  }
+  if (!items.length) {
+    feed.innerHTML = '<div class="history-empty">No translations yet.</div>';
+    return;
+  }
+  feed.innerHTML = "";
+  for (const item of items) {
+    const row = document.createElement("div");
+    row.className = "history-item";
+    const src = document.createElement("div");
+    src.className = "history-src";
+    src.textContent = item.source_text;
+    const tgt = document.createElement("div");
+    tgt.className = "history-tgt";
+    tgt.textContent = item.target_text;
+    const time = document.createElement("span");
+    time.className = "history-time";
+    time.textContent = relTime(item.created_at);
+    const del = document.createElement("button");
+    del.className = "history-del";
+    del.innerHTML = trashSVG;
+    del.setAttribute("aria-label", "Delete");
+    del.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      await API.deleteHistory(item.id).catch(() => {});
+      loadHistory();
+    });
+    row.addEventListener("click", () => {
+      // Load back into the active translator view
+      const view = state.returnScreen === "chat" ? "chat" : "voice";
+      state.kelToStd = item.source_lang === "kelantan";
+      if (view === "voice") {
+        $("#voice-src-text").textContent = item.source_text;
+        $("#voice-tgt-text").textContent = item.target_text;
+      } else {
+        $("#chat-src-text").textContent = item.source_text;
+        $("#chat-tgt-text").textContent = item.target_text;
+      }
+      refreshLabels();
+      showScreen(view);
+      toast("Loaded — tap speaker to play");
+      speak(item.target_text);
+    });
+    row.append(src, tgt, time, del);
+    feed.appendChild(row);
+  }
+}
+
+$("#btn-clear").addEventListener("click", async () => {
+  await API.deleteHistory(-1).catch(() => {});
+  loadHistory();
+  toast("History cleared");
+});
+
+/* ---------- Wire navigation buttons ---------- */
+$("#btn-history").addEventListener("click", () => showScreen("history"));
+$("#btn-history-chat").addEventListener("click", () => showScreen("history"));
+$("#btn-back").addEventListener("click", () => showScreen(state.returnScreen));
+for (const id of ["nav-voice", "nav-voice-2", "nav-voice-3"]) {
+  document.getElementById(id).addEventListener("click", () => showScreen("voice"));
+}
+for (const id of ["nav-chat", "nav-chat-2", "nav-chat-3"]) {
+  document.getElementById(id).addEventListener("click", () => showScreen("chat"));
+}
+
+/* ---------- Init ---------- */
+initTheme();
+refreshLabels();
+updateNav();
+// Warm up TTS voice list (some browsers load it async)
+if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
+
+/* PWA service worker */
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/static/sw.js").catch(() => {});
+}
