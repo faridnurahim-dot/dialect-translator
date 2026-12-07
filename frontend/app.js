@@ -2,11 +2,11 @@
    Talks to the FastAPI backend (same origin when served at /app). */
 
 const API = {
-  translate: (text, direction) =>
+  translate: (text, direction, speech = false) =>
     fetch("/api/translate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, direction }),
+      body: JSON.stringify({ text, direction, speech }),
     }).then(r => {
       if (!r.ok) throw new Error("Translate failed (" + r.status + ")");
       return r.json();
@@ -266,7 +266,9 @@ function startListening() {
 
 async function doTranslateVoice(text) {
   try {
-    const res = await API.translate(text, state.kelToStd ? "kel_to_std" : "std_to_kel");
+    // speech: true tells the backend the recognizer wrote standard-Malay
+    // spellings, so it maps them back to dialect words before translating
+    const res = await API.translate(text, state.kelToStd ? "kel_to_std" : "std_to_kel", true);
     $("#voice-tgt-text").textContent = res.translation;
     saveHistory(text, res.translation);
   } catch {

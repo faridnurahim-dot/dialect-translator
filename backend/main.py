@@ -39,6 +39,7 @@ app.add_middleware(
 class TranslateRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=1000, examples=["Demo nok gi mano?"])
     direction: Literal["kel_to_std", "std_to_kel"] = "kel_to_std"
+    speech: bool = False  # true when text came from the mic (recognizer outputs standard spellings)
 
 
 class TranslateResponse(BaseModel):
@@ -86,7 +87,7 @@ def api_translate(request: TranslateRequest):
     text = request.text.strip()
     if not text:
         raise HTTPException(status_code=400, detail="Text is empty")
-    return translate(text, request.direction)
+    return translate(text, request.direction, speech=request.speech)
 
 
 @app.get("/api/history")
