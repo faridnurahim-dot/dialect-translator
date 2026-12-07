@@ -1,359 +1,2566 @@
 [
-  {"dialect": "gapo", "standard": "apa", "type": "word", "verified": false},
-  {"dialect": "demo", "standard": "awak", "alt": ["kamu"], "type": "word", "verified": false},
-  {"dialect": "mu", "standard": "kamu", "alt": ["awak"], "type": "word", "verified": false},
-  {"dialect": "ambo", "standard": "saya", "type": "word", "verified": false},
-  {"dialect": "kawe", "standard": "saya", "type": "word", "verified": false},
-  {"dialect": "kito", "standard": "kita", "type": "word", "verified": false},
-  {"dialect": "dio", "standard": "dia", "type": "word", "verified": false},
-  {"dialect": "ore", "standard": "orang", "type": "word", "verified": false},
-  {"dialect": "nok", "standard": "hendak", "alt": ["mahu"], "type": "word", "verified": false},
-  {"dialect": "gi", "standard": "pergi", "type": "word", "verified": false},
-  {"dialect": "mano", "standard": "mana", "type": "word", "verified": false},
-  {"dialect": "guano", "standard": "bagaimana", "type": "word", "verified": false},
-  {"dialect": "bakpo", "standard": "kenapa", "alt": ["mengapa"], "type": "word", "verified": false},
-  {"dialect": "bilo", "standard": "bila", "type": "word", "verified": false},
-  {"dialect": "sapo", "standard": "siapa", "type": "word", "verified": false},
-  {"dialect": "make", "standard": "makan", "type": "word", "verified": false},
-  {"dialect": "kelik", "standard": "balik", "alt": ["pulang"], "type": "word", "verified": false},
-  {"dialect": "tido", "standard": "tidur", "type": "word", "verified": false},
-  {"dialect": "tubik", "standard": "keluar", "type": "word", "verified": false},
-  {"dialect": "maghi", "standard": "mari", "alt": ["datang"], "type": "word", "verified": false},
-  {"dialect": "kecek", "standard": "cakap", "alt": ["bercakap"], "type": "word", "verified": false},
-  {"dialect": "royak", "standard": "beritahu", "type": "word", "verified": false},
-  {"dialect": "molek", "standard": "elok", "alt": ["baik"], "type": "word", "verified": false},
-  {"dialect": "comey", "standard": "comel", "type": "word", "verified": false},
-  {"dialect": "sokmo", "standard": "selalu", "type": "word", "verified": false},
-  {"dialect": "pitih", "standard": "duit", "alt": ["wang"], "type": "word", "verified": false},
-  {"dialect": "doh", "standard": "sudah", "alt": ["dah"], "type": "word", "verified": false},
-  {"dialect": "abih", "standard": "habis", "type": "word", "verified": false},
-  {"dialect": "jupo", "standard": "jumpa", "type": "word", "verified": false},
-  {"dialect": "takdok", "standard": "tiada", "alt": ["tidak ada"], "type": "word", "verified": false},
-  {"dialect": "baso", "standard": "bahasa", "type": "word", "verified": false},
-
-  {"dialect": "dok", "standard": "tidak", "type": "word", "verified": false},
-  {"dialect": "tak", "standard": "tidak", "type": "word", "verified": false},
-  {"dialect": "tapi", "standard": "tetapi", "type": "word", "verified": false},
-  {"dialect": "jange", "standard": "jangan", "type": "word", "verified": false},
-  {"dialect": "toksoh", "standard": "tak usah", "type": "word", "verified": false},
-  {"dialect": "hok", "standard": "yang", "type": "word", "verified": false},
-  {"dialect": "nik", "standard": "ini", "type": "word", "verified": false},
-  {"dialect": "ni", "standard": "ini", "type": "word", "verified": false},
-  {"dialect": "tu", "standard": "itu", "type": "word", "verified": false},
-  {"dialect": "semo", "standard": "semua", "type": "word", "verified": false},
-  {"dialect": "sangak", "standard": "sangat", "type": "word", "verified": false},
-  {"dialect": "banyok", "standard": "banyak", "type": "word", "verified": false},
-  {"dialect": "sikit", "standard": "sedikit", "type": "word", "verified": false},
-  {"dialect": "samo", "standard": "sama", "type": "word", "verified": false},
-  {"dialect": "gak", "standard": "juga", "type": "word", "verified": false},
-  {"dialect": "denge", "standard": "dengan", "type": "word", "verified": false},
-  {"dialect": "sampe", "standard": "sampai", "type": "word", "verified": false},
-  {"dialect": "kene", "standard": "kena", "type": "word", "verified": false},
-  {"dialect": "so", "standard": "satu", "type": "word", "verified": false},
-
-  {"dialect": "mung", "standard": "kamu", "alt": ["awak"], "type": "word", "verified": false},
-  {"dialect": "ye", "standard": "dia", "type": "word", "verified": false},
-  {"dialect": "oghe", "standard": "orang", "type": "word", "verified": false},
-  {"dialect": "budok", "standard": "budak", "type": "word", "verified": false},
-  {"dialect": "anok", "standard": "anak", "type": "word", "verified": false},
-  {"dialect": "bini", "standard": "isteri", "type": "word", "verified": false},
-  {"dialect": "abe", "standard": "abang", "type": "word", "verified": false},
-  {"dialect": "che kak", "standard": "kakak", "type": "phrase", "verified": false},
-  {"dialect": "tino", "standard": "perempuan", "type": "word", "verified": false},
-  {"dialect": "saing", "standard": "kawan", "type": "word", "verified": false},
-
-  {"dialect": "loni", "standard": "sekarang", "type": "word", "verified": false},
-  {"dialect": "kemaghin", "standard": "semalam", "type": "word", "verified": false},
-  {"dialect": "semale", "standard": "malam tadi", "type": "word", "verified": false},
-  {"dialect": "slalu", "standard": "selalu", "type": "word", "verified": false},
-
-  {"dialect": "bulih", "standard": "boleh", "type": "word", "verified": false},
-  {"dialect": "buleh", "standard": "boleh", "type": "word", "verified": false},
-  {"dialect": "leh", "standard": "boleh", "type": "word", "verified": false},
-  {"dialect": "dapa", "standard": "dapat", "type": "word", "verified": false},
-  {"dialect": "ambik", "standard": "ambil", "type": "word", "verified": false},
-  {"dialect": "baco", "standard": "baca", "type": "word", "verified": false},
-  {"dialect": "carik", "standard": "cari", "type": "word", "verified": false},
-  {"dialect": "jawok", "standard": "jawab", "type": "word", "verified": false},
-  {"dialect": "tanyo", "standard": "tanya", "type": "word", "verified": false},
-  {"dialect": "kate", "standard": "kata", "type": "word", "verified": false},
-  {"dialect": "keje", "standard": "kerja", "type": "word", "verified": false},
-  {"dialect": "belaja", "standard": "belajar", "type": "word", "verified": false},
-  {"dialect": "bue", "standard": "buat", "type": "word", "verified": true},
-  {"dialect": "masok", "standard": "masuk", "type": "word", "verified": false},
-  {"dialect": "bowak", "standard": "bawa", "type": "word", "verified": false},
-  {"dialect": "minuk", "standard": "minum", "type": "word", "verified": false},
-  {"dialect": "jago", "standard": "jaga", "type": "word", "verified": false},
-
-  {"dialect": "umoh", "standard": "rumah", "type": "word", "verified": false},
-  {"dialect": "keto", "standard": "kereta", "type": "word", "verified": false},
-  {"dialect": "pitu", "standard": "pintu", "type": "word", "verified": false},
-  {"dialect": "ghetok", "standard": "jambatan", "type": "word", "verified": false},
-  {"dialect": "sekola", "standard": "sekolah", "type": "word", "verified": false},
-  {"dialect": "merket", "standard": "pasar", "type": "word", "verified": false},
-  {"dialect": "ike", "standard": "ikan", "type": "word", "verified": false},
-  {"dialect": "aye", "standard": "ayam", "type": "word", "verified": false},
-  {"dialect": "laok", "standard": "lauk", "type": "word", "verified": false},
-  {"dialect": "kaba", "standard": "kabar", "type": "word", "verified": false},
-  {"dialect": "stato", "standard": "keadaan", "type": "word", "verified": false},
-
-  {"dialect": "sedak", "standard": "sedap", "type": "word", "verified": false},
-  {"dialect": "manih", "standard": "manis", "type": "word", "verified": false},
-  {"dialect": "lapo", "standard": "lapar", "type": "word", "verified": false},
-  {"dialect": "panoh", "standard": "penuh", "type": "word", "verified": false},
-  {"dialect": "besa", "standard": "besar", "type": "word", "verified": false},
-  {"dialect": "kecik", "standard": "kecil", "type": "word", "verified": false},
-  {"dialect": "kanthek", "standard": "cantik", "type": "word", "verified": false},
-  {"dialect": "puteh", "standard": "putih", "type": "word", "verified": false},
-  {"dialect": "meroh", "standard": "merah", "type": "word", "verified": false},
-  {"dialect": "kunieng", "standard": "kuning", "type": "word", "verified": false},
-  {"dialect": "sejok", "standard": "sejuk", "type": "word", "verified": false},
-  {"dialect": "paneh", "standard": "panas", "type": "word", "verified": false},
-  {"dialect": "mura", "standard": "murah", "type": "word", "verified": false},
-  {"dialect": "kuro", "standard": "kurang", "type": "word", "verified": false},
-  {"dialect": "tamboh", "standard": "tambah", "type": "word", "verified": false},
-  {"dialect": "brona", "standard": "rosak", "type": "word", "verified": false},
-  {"dialect": "susoh", "standard": "susah", "type": "word", "verified": false},
-  {"dialect": "ghohok", "standard": "susah", "alt": ["sukar", "payah"], "type": "word", "verified": false},
-  {"dialect": "gilo", "standard": "gila", "type": "word", "verified": false},
-  {"dialect": "berapo", "standard": "berapa", "type": "word", "verified": false},
-  {"dialect": "hargo", "standard": "harga", "type": "word", "verified": false},
-  {"dialect": "deke", "standard": "dekat", "type": "word", "verified": false},
-
-  {"dialect": "kelate", "standard": "kelantan", "type": "word", "verified": false},
-  {"dialect": "jale", "standard": "jalan", "type": "word", "verified": false},
-  {"dialect": "luwi", "standard": "luar", "type": "word", "verified": false},
-  {"dialect": "lupo", "standard": "lupa", "type": "word", "verified": false},
-  {"dialect": "dopar", "standard": "faham", "type": "word", "verified": false},
-  {"dialect": "beso", "standard": "besar", "type": "word", "verified": false},
-  {"dialect": "sngat", "standard": "sangat", "type": "word", "verified": false},
-  {"dialect": "male", "standard": "malam", "type": "word", "verified": false},
-  {"dialect": "pise", "standard": "pisang", "type": "word", "verified": false},
-  {"dialect": "mokte", "standard": "rambutan", "type": "word", "verified": false},
-  {"dialect": "llaki", "standard": "lelaki", "type": "word", "verified": false},
-  {"dialect": "saeng", "standard": "sumbang", "type": "word", "verified": false},
-  {"dialect": "lagu mano", "standard": "bagaimana", "type": "phrase", "verified": false},
-
-  {"dialect": "kalo", "standard": "jika", "alt": ["kalau"], "type": "word", "verified": false},
-  {"dialect": "kabor", "standard": "kabar", "type": "word", "verified": false},
-  {"dialect": "coa", "standard": "buat apa", "type": "word", "verified": false},
-  {"dialect": "do", "standard": "sudah", "type": "word", "verified": false},
-  {"dialect": "toh", "standard": "kenapa", "type": "word", "verified": false},
-  {"dialect": "teleba", "standard": "ketinggalan", "type": "word", "verified": false},
-  {"dialect": "jaguh", "standard": "juara", "type": "word", "verified": false},
-  {"dialect": "golor", "standard": "golek", "type": "word", "verified": false},
-  {"dialect": "mongghe", "standard": "juga", "alt": ["pula"], "type": "word", "verified": false},
-
-  {"dialect": "pala", "standard": "kepala", "type": "word", "verified": false},
-  {"dialect": "mato", "standard": "mata", "type": "word", "verified": false},
-  {"dialect": "telingo", "standard": "telinga", "type": "word", "verified": false},
-  {"dialect": "inok", "standard": "hidung", "type": "word", "verified": false},
-  {"dialect": "mutok", "standard": "muka", "type": "word", "verified": false},
-  {"dialect": "ghorok", "standard": "tenggorok", "alt": ["leher"], "type": "word", "verified": false},
-  {"dialect": "lapor", "standard": "kaki", "type": "word", "verified": false},
-  {"dialect": "penoh penoh", "standard": "lutut", "type": "word", "verified": false},
-  {"dialect": "dare", "standard": "darah", "type": "word", "verified": false},
-  {"dialect": "jubbo", "standard": "gemuk", "type": "word", "verified": false},
-  {"dialect": "larok", "standard": "kurus", "type": "word", "verified": false},
-  {"dialect": "ssngak", "standard": "sangat", "type": "word", "verified": false},
-  {"dialect": "toyu", "standard": "kicap", "type": "word", "verified": false},
-
-  {"dialect": "ujo", "standard": "hujan", "type": "word", "verified": false},
-  {"dialect": "ari ni", "standard": "hari ini", "type": "phrase", "verified": false},
-  {"dialect": "ghang", "standard": "panas terik", "alt": ["cuaca panas"], "type": "word", "verified": false},
-  {"dialect": "smuto", "standard": "senja", "type": "word", "verified": false},
-
-  {"dialect": "khau", "standard": "nasi", "type": "word", "verified": false},
-  {"dialect": "silok", "standard": "cili", "type": "word", "verified": false},
-
-  {"dialect": "paung", "standard": "dapur", "type": "word", "verified": false},
-  {"dialect": "ghono", "standard": "katil", "type": "word", "verified": false},
-  {"dialect": "sinja", "standard": "kasut", "type": "word", "verified": false},
-
-  {"dialect": "care", "standard": "cara", "type": "word", "verified": false},
-  {"dialect": "bayo", "standard": "bayar", "type": "word", "verified": false},
-  {"dialect": "pungko", "standard": "bawa", "type": "word", "verified": false},
-  {"dialect": "jahi", "standard": "buang", "type": "word", "verified": false},
-  {"dialect": "mule", "standard": "mula", "type": "word", "verified": false},
-  {"dialect": "koyok", "standard": "kupas", "type": "word", "verified": false},
-  {"dialect": "ssoh", "standard": "senyap", "type": "word", "verified": false},
-  {"dialect": "lopok", "standard": "tandas", "type": "word", "verified": false},
-  {"dialect": "khepok", "standard": "celah", "type": "word", "verified": false},
-  {"dialect": "jange asak", "standard": "jangan susah hati", "type": "phrase", "verified": false},
-  {"dialect": "ghape", "standard": "apa", "type": "word", "verified": false},
-  {"dialect": "kawin", "standard": "kahwin", "type": "word", "verified": false},
-  {"dialect": "esok", "standard": "esok", "type": "word", "verified": false},
-  {"dialect": "dok toksoh", "standard": "tak usah", "type": "phrase", "verified": false},
-
-  {"dialect": "gapo kaba", "standard": "apa khabar", "type": "phrase", "verified": false},
-  {"dialect": "gapo kabar", "standard": "apa khabar", "type": "phrase", "verified": false},
-  {"dialect": "nok gi mano", "standard": "hendak pergi mana", "type": "phrase", "verified": false},
-  {"dialect": "doh make", "standard": "sudah makan", "type": "phrase", "verified": false},
-  {"dialect": "bakpo demo", "standard": "kenapa awak", "type": "phrase", "verified": false},
-  {"dialect": "guano stato", "standard": "bagaimana keadaan", "type": "phrase", "verified": false},
-  {"dialect": "terimo kaseh", "standard": "terima kasih", "type": "phrase", "verified": false},
-  {"dialect": "samo-samo", "standard": "sama-sama", "type": "word", "verified": false},
-  {"dialect": "jago diri", "standard": "jaga diri", "type": "phrase", "verified": false},
-  {"dialect": "pusing kana", "standard": "belok kanan", "type": "phrase", "verified": false},
-  {"dialect": "pusing kiri", "standard": "belok kiri", "type": "phrase", "verified": false},
-  {"dialect": "berapo hargo", "standard": "berapa harga", "type": "phrase", "verified": false},
-
-  {"dialect": "hamba", "standard": "saya", "type": "word", "verified": false},
-  {"dialect": "kilau", "standard": "kami", "type": "word", "verified": false},
-  {"dialect": "cuco", "standard": "cucu", "type": "word", "verified": false},
-  {"dialect": "mok", "standard": "ibu", "alt": ["emak", "mak"], "type": "word", "verified": false},
-  {"dialect": "tok", "standard": "datuk", "type": "word", "verified": false},
-
-  {"dialect": "ari", "standard": "hari", "type": "word", "verified": false},
-  {"dialect": "tari", "standard": "hari", "type": "word", "verified": false},
-  {"dialect": "taun", "standard": "tahun", "type": "word", "verified": false},
-  {"dialect": "lom", "standard": "belum", "type": "word", "verified": false},
-  {"dialect": "lamo", "standard": "lama", "type": "word", "verified": false},
-  {"dialect": "mudo", "standard": "muda", "type": "word", "verified": false},
-  {"dialect": "tuwo", "standard": "tua", "type": "word", "verified": false},
-
-  {"dialect": "muko", "standard": "depan", "type": "word", "verified": false},
-  {"dialect": "blakang", "standard": "belakang", "type": "word", "verified": false},
-  {"dialect": "atoh", "standard": "atas", "type": "word", "verified": false},
-  {"dialect": "baruh", "standard": "bawah", "type": "word", "verified": false},
-  {"dialect": "kana", "standard": "kanan", "type": "word", "verified": false},
-
-  {"dialect": "duo", "standard": "dua", "type": "word", "verified": false},
-  {"dialect": "tigo", "standard": "tiga", "type": "word", "verified": false},
-  {"dialect": "limo", "standard": "lima", "type": "word", "verified": false},
-  {"dialect": "nam", "standard": "enam", "type": "word", "verified": false},
-
-  {"dialect": "napok", "standard": "tengok", "type": "word", "verified": false},
-  {"dialect": "jingok", "standard": "tengok", "type": "word", "verified": false},
-  {"dialect": "tawo", "standard": "tahu", "type": "word", "verified": false},
-  {"dialect": "denga", "standard": "dengar", "type": "word", "verified": false},
-  {"dialect": "raso", "standard": "rasa", "type": "word", "verified": false},
-  {"dialect": "tibo", "standard": "tiba", "alt": ["sampai"], "type": "word", "verified": false},
-  {"dialect": "buboh", "standard": "letak", "type": "word", "verified": false},
-  {"dialect": "tibai", "standard": "pukul", "alt": ["hentam"], "type": "word", "verified": false},
-  {"dialect": "bukak", "standard": "buka", "type": "word", "verified": false},
-  {"dialect": "tutok", "standard": "tutup", "type": "word", "verified": false},
-  {"dialect": "jumo", "standard": "jumpa", "type": "word", "verified": false},
-
-  {"dialect": "koyo", "standard": "seperti", "alt": ["macam"], "type": "word", "verified": false},
-  {"dialect": "cayo", "standard": "pandai", "type": "word", "verified": false},
-  {"dialect": "klako", "standard": "lawak", "alt": ["lucu"], "type": "word", "verified": false},
-  {"dialect": "sibok", "standard": "sibuk", "type": "word", "verified": false},
-  {"dialect": "capek", "standard": "penat", "alt": ["letih"], "type": "word", "verified": false},
-  {"dialect": "takok", "standard": "takut", "type": "word", "verified": false},
-  {"dialect": "sedaro", "standard": "saudara", "type": "word", "verified": false},
-  {"dialect": "dokde", "standard": "tiada", "alt": ["tidak ada"], "type": "word", "verified": false},
-  {"dialect": "pitis", "standard": "duit", "alt": ["wang"], "type": "word", "verified": false},
-
-  {"dialect": "ito", "standard": "itu", "type": "word", "verified": false},
-  {"dialect": "ssini", "standard": "sini", "type": "word", "verified": false},
-  {"dialect": "ssitu", "standard": "situ", "type": "word", "verified": false},
-  {"dialect": "ssano", "standard": "sana", "type": "word", "verified": false},
-  {"dialect": "mato ari", "standard": "matahari", "type": "phrase", "verified": false},
-
-  {"dialect": "sata", "standard": "satay", "type": "word", "verified": false},
-  {"dialect": "kerepok", "standard": "keropok", "type": "word", "verified": false},
-  {"dialect": "nasi kerabo", "standard": "nasi kerabu", "type": "phrase", "verified": false},
-
-  {"dialect": "nok gapo", "standard": "hendak apa", "type": "phrase", "verified": false},
-  {"dialect": "dok bulih", "standard": "tidak boleh", "type": "phrase", "verified": false},
-  {"dialect": "dok tawo", "standard": "tidak tahu", "type": "phrase", "verified": false},
-  {"dialect": "dok dokde", "standard": "tidak ada", "type": "phrase", "verified": false},
-  {"dialect": "lom make", "standard": "belum makan", "type": "phrase", "verified": false},
-  {"dialect": "lom tido", "standard": "belum tidur", "type": "phrase", "verified": false},
-  {"dialect": "doh lamo", "standard": "sudah lama", "type": "phrase", "verified": false},
-  {"dialect": "make khau", "standard": "makan nasi", "type": "phrase", "verified": false},
-  {"dialect": "kelik umoh", "standard": "balik rumah", "type": "phrase", "verified": false},
-  {"dialect": "tibo male", "standard": "tiba malam", "alt": ["sampai malam"], "type": "phrase", "verified": false},
-  {"dialect": "dokde pitis", "standard": "tiada duit", "type": "phrase", "verified": false},
-
-  {"dialect": "dokdok", "standard": "berdiri", "type": "word", "verified": true},
-  {"dialect": "tunggu", "standard": "tunggu", "type": "word", "verified": true},
-  {"dialect": "keti", "standard": "ketiak", "type": "word", "verified": false},
-  {"dialect": "jubo", "standard": "jubah", "type": "word", "verified": false},
-  {"dialect": "sando", "standard": "baju", "type": "word", "verified": false},
-  {"dialect": "seluwo", "standard": "seluar", "type": "word", "verified": false},
-  {"dialect": "sigho", "standard": "selipar", "type": "word", "verified": false},
-  {"dialect": "songko", "standard": "capal", "type": "word", "verified": false},
-  {"dialect": "pale", "standard": "kepala", "type": "word", "verified": false},
-  {"dialect": "tok bali", "standard": "imam", "type": "phrase", "verified": false},
-  {"dialect": "ketok", "standard": "buku", "type": "word", "verified": false},
-  {"dialect": "ghamok", "standard": "gigi", "type": "word", "verified": false},
-  {"dialect": "ghapak", "standard": "depan", "type": "word", "verified": false},
-  {"dialect": "ghini", "standard": "periuk", "type": "word", "verified": false},
-  {"dialect": "nike", "standard": "jari", "type": "word", "verified": false},
-  {"dialect": "globek", "standard": "bulat", "type": "word", "verified": false},
-  {"dialect": "gelok", "standard": "gelak", "type": "word", "verified": false},
-  {"dialect": "kenyit", "standard": "senyum", "type": "word", "verified": false},
-  {"dialect": "ghelak", "standard": "gelak", "type": "word", "verified": false},
-  {"dialect": "nangih", "standard": "menangis", "type": "word", "verified": false},
-  {"dialect": "menangeh", "standard": "menangis", "type": "word", "verified": false},
-  {"dialect": "tano", "standard": "tanah", "type": "word", "verified": false},
-  {"dialect": "gheto", "standard": "jambatan", "type": "word", "verified": false},
-  {"dialect": "koto", "standard": "kotor", "type": "word", "verified": false},
-  {"dialect": "soboh", "standard": "subuh", "type": "word", "verified": false},
-  {"dialect": "maghrib", "standard": "maghrib", "type": "word", "verified": false},
-  {"dialect": "zohok", "standard": "zuhur", "type": "word", "verified": false},
-  {"dialect": "asak", "standard": "susah hati", "type": "word", "verified": false},
-  {"dialect": "sesedak", "standard": "syurganya", "type": "word", "verified": false},
-  {"dialect": "manih lagi", "standard": "yang manis", "type": "phrase", "verified": false},
-  {"dialect": "mabok", "standard": "mabuk", "type": "word", "verified": false},
-  {"dialect": "baso kelate", "standard": "bahasa kelantan", "type": "phrase", "verified": false},
-  {"dialect": "dok gilo", "standard": "tidak gila", "type": "phrase", "verified": false},
-  {"dialect": "ghole", "standard": "geli", "type": "word", "verified": false},
-  {"dialect": "sedilo", "standard": "hendak gila", "type": "word", "verified": false},
-  {"dialect": "bujang", "standard": "bujang", "type": "word", "verified": false},
-  {"dialect": "gadis", "standard": "gadis", "type": "word", "verified": false},
-  {"dialect": "kene gilo", "standard": "kena gila", "type": "phrase", "verified": false},
-  {"dialect": "molok", "standard": "elok", "type": "word", "verified": false},
-  {"dialect": "nik kemaghin", "standard": "ini semalam", "type": "phrase", "verified": false},
-  {"dialect": "ghang male", "standard": "panas terik malam", "type": "phrase", "verified": false},
-  {"dialect": "ari soboh", "standard": "hari subuh", "type": "phrase", "verified": false},
-  {"dialect": "nok buapo", "standard": "hendak buat apa", "type": "phrase", "verified": false},
-  {"dialect": "kecek baso kecek", "standard": "bercakap bahasa bercakap", "type": "phrase", "verified": false},
-  {"dialect": "tibai la ko", "standard": "hentam sahaja kamu", "type": "phrase", "verified": false},
-  {"dialect": "ambik gak", "standard": "ambil juga", "type": "phrase", "verified": false},
-
-  {"dialect": "ghumbo", "standard": "gemuk", "type": "word", "verified": false},
-  {"dialect": "kenye", "standard": "gigi", "type": "word", "verified": false},
-  {"dialect": "lete", "standard": "letih", "type": "word", "verified": false},
-  {"dialect": "bolo", "standard": "bola", "type": "word", "verified": false},
-  {"dialect": "bola sepak", "standard": "bola sepak", "type": "phrase", "verified": false},
-  {"dialect": "main bola", "standard": "bermain bola", "type": "phrase", "verified": false},
-  {"dialect": "solat", "standard": "sembahyang", "type": "word", "verified": false},
-  {"dialect": "sembahyang", "standard": "sembahyang", "type": "word", "verified": false},
-  {"dialect": "surau", "standard": "surau", "type": "word", "verified": false},
-  {"dialect": "masejih", "standard": "masjid", "type": "word", "verified": false},
-  {"dialect": "ngaji", "standard": "mengaji", "type": "word", "verified": false},
-  {"dialect": "tok ghu", "standard": "guru agama", "type": "phrase", "verified": false},
-  {"dialect": "hok tebe", "standard": "yang pandai", "type": "phrase", "verified": false},
-  {"dialect": "byk", "standard": "banyak", "type": "word", "verified": false},
-  {"dialect": "sikit lagi", "standard": "sedikit lagi", "type": "phrase", "verified": false},
-  {"dialect": "smua", "standard": "semua", "type": "word", "verified": false},
-  {"dialect": "smo", "standard": "semua", "type": "word", "verified": false},
-  {"dialect": "dokde sokmo", "standard": "tiada selalu", "type": "phrase", "verified": false},
-  {"dialect": "dok sokmo", "standard": "tidak selalu", "type": "phrase", "verified": false},
-  {"dialect": "akek", "standard": "abang", "type": "word", "verified": false},
-  {"dialect": "nche", "standard": "encik", "type": "word", "verified": false},
-  {"dialect": "cikgu", "standard": "cikgu", "type": "word", "verified": false},
-  {"dialect": "ghuru", "standard": "guru", "type": "word", "verified": false},
-  {"dialect": "mat saleh", "standard": "orang barat", "type": "phrase", "verified": false},
-  {"dialect": "melayu", "standard": "melayu", "type": "word", "verified": false},
-  {"dialect": "ghang kering", "standard": "panas terik dan kering", "type": "phrase", "verified": false},
-  {"dialect": "aghak", "standard": "agak", "type": "word", "verified": false},
-  {"dialect": "topi", "standard": "topi", "type": "word", "verified": false},
-  {"dialect": "buang aire", "standard": "buang air", "type": "phrase", "verified": false},
-  {"dialect": "sinje", "standard": "sahaja", "type": "word", "verified": false},
-  {"dialect": "ghaja", "standard": "kerja", "type": "word", "verified": false},
-  {"dialect": "ghajo", "standard": "bekerja", "type": "word", "verified": false},
-  {"dialect": "ambek", "standard": "ambil", "type": "word", "verified": false},
-  {"dialect": "bulih bulih", "standard": "boleh-boleh", "type": "word", "verified": false},
-  {"dialect": "dok oghang ghilo", "standard": "bukan orang gila", "type": "phrase", "verified": false},
-  {"dialect": "ghaco", "standard": "tergesa-gesa", "type": "word", "verified": false},
-  {"dialect": "jap gi", "standard": "sekejap lagi", "type": "phrase", "verified": false},
-  {"dialect": "ghang tu", "standard": "panas terik tadi", "type": "word", "verified": false},
-  {"dialect": "poghuh", "standard": "perahu", "type": "word", "verified": false},
-  {"dialect": "sampan", "standard": "sampan", "type": "word", "verified": false},
-  {"dialect": "nelayan", "standard": "nelayan", "type": "word", "verified": false},
-  {"dialect": "tangga", "standard": "tangga", "type": "word", "verified": false}
+  {
+    "dialect": "gapo",
+    "standard": "apa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "demo",
+    "standard": "awak",
+    "alt": [
+      "kamu"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "mu",
+    "standard": "kamu",
+    "alt": [
+      "awak"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ambo",
+    "standard": "saya",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kawe",
+    "standard": "saya",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kito",
+    "standard": "kita",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dio",
+    "standard": "dia",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ore",
+    "standard": "orang",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "nok",
+    "standard": "hendak",
+    "alt": [
+      "mahu"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "gi",
+    "standard": "pergi",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "mano",
+    "standard": "mana",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "guano",
+    "standard": "bagaimana",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bakpo",
+    "standard": "kenapa",
+    "alt": [
+      "mengapa"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bilo",
+    "standard": "bila",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sapo",
+    "standard": "siapa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "make",
+    "standard": "makan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kelik",
+    "standard": "balik",
+    "alt": [
+      "pulang"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tido",
+    "standard": "tidur",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tubik",
+    "standard": "keluar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "maghi",
+    "standard": "mari",
+    "alt": [
+      "datang"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kecek",
+    "standard": "cakap",
+    "alt": [
+      "bercakap"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "royak",
+    "standard": "beritahu",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "molek",
+    "standard": "elok",
+    "alt": [
+      "baik"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "comey",
+    "standard": "comel",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sokmo",
+    "standard": "selalu",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "pitih",
+    "standard": "duit",
+    "alt": [
+      "wang"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "doh",
+    "standard": "sudah",
+    "alt": [
+      "dah"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "abih",
+    "standard": "habis",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jupo",
+    "standard": "jumpa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "takdok",
+    "standard": "tiada",
+    "alt": [
+      "tidak ada"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "baso",
+    "standard": "bahasa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dok",
+    "standard": "tidak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tak",
+    "standard": "tidak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tapi",
+    "standard": "tetapi",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jange",
+    "standard": "jangan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "toksoh",
+    "standard": "tak usah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "hok",
+    "standard": "yang",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "nik",
+    "standard": "ini",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ni",
+    "standard": "ini",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tu",
+    "standard": "itu",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "semo",
+    "standard": "semua",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sangak",
+    "standard": "sangat",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "banyok",
+    "standard": "banyak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sikit",
+    "standard": "sedikit",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "samo",
+    "standard": "sama",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "gak",
+    "standard": "juga",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "denge",
+    "standard": "dengan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sampe",
+    "standard": "sampai",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kene",
+    "standard": "kena",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "so",
+    "standard": "satu",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "mung",
+    "standard": "kamu",
+    "alt": [
+      "awak"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ye",
+    "standard": "dia",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "oghe",
+    "standard": "orang",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "budok",
+    "standard": "budak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "anok",
+    "standard": "anak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bini",
+    "standard": "isteri",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "abe",
+    "standard": "abang",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "che kak",
+    "standard": "kakak",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "tino",
+    "standard": "perempuan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "saing",
+    "standard": "kawan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "loni",
+    "standard": "sekarang",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kemaghin",
+    "standard": "semalam",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "semale",
+    "standard": "malam tadi",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "slalu",
+    "standard": "selalu",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bulih",
+    "standard": "boleh",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "buleh",
+    "standard": "boleh",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "leh",
+    "standard": "boleh",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dapa",
+    "standard": "dapat",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ambik",
+    "standard": "ambil",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "baco",
+    "standard": "baca",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "carik",
+    "standard": "cari",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jawok",
+    "standard": "jawab",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tanyo",
+    "standard": "tanya",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kate",
+    "standard": "kata",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "keje",
+    "standard": "kerja",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "belaja",
+    "standard": "belajar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bue",
+    "standard": "buat",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "masok",
+    "standard": "masuk",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bowak",
+    "standard": "bawa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "minuk",
+    "standard": "minum",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jago",
+    "standard": "jaga",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "umoh",
+    "standard": "rumah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "keto",
+    "standard": "kereta",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "pitu",
+    "standard": "pintu",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghetok",
+    "standard": "jambatan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sekola",
+    "standard": "sekolah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "merket",
+    "standard": "pasar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ike",
+    "standard": "ikan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "aye",
+    "standard": "ayam",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "laok",
+    "standard": "lauk",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kaba",
+    "standard": "kabar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "stato",
+    "standard": "keadaan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sedak",
+    "standard": "sedap",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "manih",
+    "standard": "manis",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "lapo",
+    "standard": "lapar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "panoh",
+    "standard": "penuh",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "besa",
+    "standard": "besar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kecik",
+    "standard": "kecil",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kanthek",
+    "standard": "cantik",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "puteh",
+    "standard": "putih",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "meroh",
+    "standard": "merah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kunieng",
+    "standard": "kuning",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sejok",
+    "standard": "sejuk",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "paneh",
+    "standard": "panas",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "mura",
+    "standard": "murah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kuro",
+    "standard": "kurang",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tamboh",
+    "standard": "tambah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "brona",
+    "standard": "rosak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "susoh",
+    "standard": "susah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghohok",
+    "standard": "susah",
+    "alt": [
+      "sukar",
+      "payah"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "gilo",
+    "standard": "gila",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "berapo",
+    "standard": "berapa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "hargo",
+    "standard": "harga",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "deke",
+    "standard": "dekat",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kelate",
+    "standard": "kelantan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jale",
+    "standard": "jalan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "luwi",
+    "standard": "luar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "lupo",
+    "standard": "lupa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dopar",
+    "standard": "faham",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "beso",
+    "standard": "besar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sngat",
+    "standard": "sangat",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "male",
+    "standard": "malam",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "pise",
+    "standard": "pisang",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "mokte",
+    "standard": "rambutan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "llaki",
+    "standard": "lelaki",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "saeng",
+    "standard": "sumbang",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "lagu mano",
+    "standard": "bagaimana",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "kalo",
+    "standard": "jika",
+    "alt": [
+      "kalau"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kabor",
+    "standard": "kabar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "coa",
+    "standard": "buat apa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "do",
+    "standard": "sudah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "toh",
+    "standard": "kenapa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "teleba",
+    "standard": "ketinggalan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jaguh",
+    "standard": "juara",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "golor",
+    "standard": "golek",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "mongghe",
+    "standard": "juga",
+    "alt": [
+      "pula"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "pala",
+    "standard": "kepala",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "mato",
+    "standard": "mata",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "telingo",
+    "standard": "telinga",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "inok",
+    "standard": "hidung",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "mutok",
+    "standard": "muka",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghorok",
+    "standard": "tenggorok",
+    "alt": [
+      "leher"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "lapor",
+    "standard": "kaki",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "penoh penoh",
+    "standard": "lutut",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dare",
+    "standard": "darah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jubbo",
+    "standard": "gemuk",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "larok",
+    "standard": "kurus",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ssngak",
+    "standard": "sangat",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "toyu",
+    "standard": "kicap",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ujo",
+    "standard": "hujan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ari ni",
+    "standard": "hari ini",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "ghang",
+    "standard": "panas terik",
+    "alt": [
+      "cuaca panas"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "smuto",
+    "standard": "senja",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "khau",
+    "standard": "nasi",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "silok",
+    "standard": "cili",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "paung",
+    "standard": "dapur",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghono",
+    "standard": "katil",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sinja",
+    "standard": "kasut",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "care",
+    "standard": "cara",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bayo",
+    "standard": "bayar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "pungko",
+    "standard": "bawa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jahi",
+    "standard": "buang",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "mule",
+    "standard": "mula",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "koyok",
+    "standard": "kupas",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ssoh",
+    "standard": "senyap",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "lopok",
+    "standard": "tandas",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "khepok",
+    "standard": "celah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jange asak",
+    "standard": "jangan susah hati",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "ghape",
+    "standard": "apa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kawin",
+    "standard": "kahwin",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "esok",
+    "standard": "esok",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dok toksoh",
+    "standard": "tak usah",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "gapo kaba",
+    "standard": "apa khabar",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "gapo kabar",
+    "standard": "apa khabar",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "nok gi mano",
+    "standard": "hendak pergi mana",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "doh make",
+    "standard": "sudah makan",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "bakpo demo",
+    "standard": "kenapa awak",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "guano stato",
+    "standard": "bagaimana keadaan",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "terimo kaseh",
+    "standard": "terima kasih",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "samo-samo",
+    "standard": "sama-sama",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jago diri",
+    "standard": "jaga diri",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "pusing kana",
+    "standard": "belok kanan",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "pusing kiri",
+    "standard": "belok kiri",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "berapo hargo",
+    "standard": "berapa harga",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "hamba",
+    "standard": "saya",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kilau",
+    "standard": "kami",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "cuco",
+    "standard": "cucu",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "mok",
+    "standard": "ibu",
+    "alt": [
+      "emak",
+      "mak"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tok",
+    "standard": "datuk",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ari",
+    "standard": "hari",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tari",
+    "standard": "hari",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "taun",
+    "standard": "tahun",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "lom",
+    "standard": "belum",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "lamo",
+    "standard": "lama",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "mudo",
+    "standard": "muda",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tuwo",
+    "standard": "tua",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "muko",
+    "standard": "depan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "blakang",
+    "standard": "belakang",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "atoh",
+    "standard": "atas",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "baruh",
+    "standard": "bawah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kana",
+    "standard": "kanan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "duo",
+    "standard": "dua",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tigo",
+    "standard": "tiga",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "limo",
+    "standard": "lima",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "nam",
+    "standard": "enam",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "napok",
+    "standard": "tengok",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jingok",
+    "standard": "tengok",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tawo",
+    "standard": "tahu",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "denga",
+    "standard": "dengar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "raso",
+    "standard": "rasa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tibo",
+    "standard": "tiba",
+    "alt": [
+      "sampai"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "buboh",
+    "standard": "letak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tibai",
+    "standard": "pukul",
+    "alt": [
+      "hentam"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bukak",
+    "standard": "buka",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tutok",
+    "standard": "tutup",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jumo",
+    "standard": "jumpa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "koyo",
+    "standard": "seperti",
+    "alt": [
+      "macam"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "cayo",
+    "standard": "pandai",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "klako",
+    "standard": "lawak",
+    "alt": [
+      "lucu"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sibok",
+    "standard": "sibuk",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "capek",
+    "standard": "penat",
+    "alt": [
+      "letih"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "takok",
+    "standard": "takut",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sedaro",
+    "standard": "saudara",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dokde",
+    "standard": "tiada",
+    "alt": [
+      "tidak ada"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "pitis",
+    "standard": "duit",
+    "alt": [
+      "wang"
+    ],
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ito",
+    "standard": "itu",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ssini",
+    "standard": "sini",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ssitu",
+    "standard": "situ",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ssano",
+    "standard": "sana",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "mato ari",
+    "standard": "matahari",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "sata",
+    "standard": "satay",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kerepok",
+    "standard": "keropok",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "nasi kerabo",
+    "standard": "nasi kerabu",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "nok gapo",
+    "standard": "hendak apa",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "dok bulih",
+    "standard": "tidak boleh",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "dok tawo",
+    "standard": "tidak tahu",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "dok dokde",
+    "standard": "tidak ada",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "lom make",
+    "standard": "belum makan",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "lom tido",
+    "standard": "belum tidur",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "doh lamo",
+    "standard": "sudah lama",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "make khau",
+    "standard": "makan nasi",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "kelik umoh",
+    "standard": "balik rumah",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "tibo male",
+    "standard": "tiba malam",
+    "alt": [
+      "sampai malam"
+    ],
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "dokde pitis",
+    "standard": "tiada duit",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "dokdok",
+    "standard": "berdiri",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "tunggu",
+    "standard": "tunggu",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "keti",
+    "standard": "ketiak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jubo",
+    "standard": "jubah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sando",
+    "standard": "baju",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "seluwo",
+    "standard": "seluar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sigho",
+    "standard": "selipar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "songko",
+    "standard": "capal",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "pale",
+    "standard": "kepala",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tok bali",
+    "standard": "imam",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "ketok",
+    "standard": "buku",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghamok",
+    "standard": "gigi",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghapak",
+    "standard": "depan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghini",
+    "standard": "periuk",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "nike",
+    "standard": "jari",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "globek",
+    "standard": "bulat",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "gelok",
+    "standard": "gelak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kenyit",
+    "standard": "senyum",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghelak",
+    "standard": "gelak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "nangih",
+    "standard": "menangis",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "menangeh",
+    "standard": "menangis",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tano",
+    "standard": "tanah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "gheto",
+    "standard": "jambatan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "koto",
+    "standard": "kotor",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "soboh",
+    "standard": "subuh",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "maghrib",
+    "standard": "maghrib",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "zohok",
+    "standard": "zuhur",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "asak",
+    "standard": "susah hati",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sesedak",
+    "standard": "syurganya",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "manih lagi",
+    "standard": "yang manis",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "mabok",
+    "standard": "mabuk",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "baso kelate",
+    "standard": "bahasa kelantan",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "dok gilo",
+    "standard": "tidak gila",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "ghole",
+    "standard": "geli",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sedilo",
+    "standard": "hendak gila",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bujang",
+    "standard": "bujang",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "gadis",
+    "standard": "gadis",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kene gilo",
+    "standard": "kena gila",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "molok",
+    "standard": "elok",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "nik kemaghin",
+    "standard": "ini semalam",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "ghang male",
+    "standard": "panas terik malam",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "ari soboh",
+    "standard": "hari subuh",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "nok buapo",
+    "standard": "hendak buat apa",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "kecek baso kecek",
+    "standard": "bercakap bahasa bercakap",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "tibai la ko",
+    "standard": "hentam sahaja kamu",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "ambik gak",
+    "standard": "ambil juga",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "ghumbo",
+    "standard": "gemuk",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kenye",
+    "standard": "gigi",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "lete",
+    "standard": "letih",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bolo",
+    "standard": "bola",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bola sepak",
+    "standard": "bola sepak",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "main bola",
+    "standard": "bermain bola",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "solat",
+    "standard": "sembahyang",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sembahyang",
+    "standard": "sembahyang",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "surau",
+    "standard": "surau",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "masejih",
+    "standard": "masjid",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ngaji",
+    "standard": "mengaji",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tok ghu",
+    "standard": "guru agama",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "hok tebe",
+    "standard": "yang pandai",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "byk",
+    "standard": "banyak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sikit lagi",
+    "standard": "sedikit lagi",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "smua",
+    "standard": "semua",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "smo",
+    "standard": "semua",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dokde sokmo",
+    "standard": "tiada selalu",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "dok sokmo",
+    "standard": "tidak selalu",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "akek",
+    "standard": "abang",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "nche",
+    "standard": "encik",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "cikgu",
+    "standard": "cikgu",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghuru",
+    "standard": "guru",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "mat saleh",
+    "standard": "orang barat",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "melayu",
+    "standard": "melayu",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghang kering",
+    "standard": "panas terik dan kering",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "aghak",
+    "standard": "agak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "topi",
+    "standard": "topi",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "buang aire",
+    "standard": "buang air",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "sinje",
+    "standard": "sahaja",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghaja",
+    "standard": "kerja",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghajo",
+    "standard": "bekerja",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ambek",
+    "standard": "ambil",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bulih bulih",
+    "standard": "boleh-boleh",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dok oghang ghilo",
+    "standard": "bukan orang gila",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "ghaco",
+    "standard": "tergesa-gesa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jap gi",
+    "standard": "sekejap lagi",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "ghang tu",
+    "standard": "panas terik tadi",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "poghuh",
+    "standard": "perahu",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sampan",
+    "standard": "sampan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "nelayan",
+    "standard": "nelayan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tangga",
+    "standard": "tangga",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "gapok",
+    "standard": "apa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "gapa",
+    "standard": "apa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghapo",
+    "standard": "apa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kabo",
+    "standard": "khabar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kabak",
+    "standard": "khabar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "amboh",
+    "standard": "saya",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ambok",
+    "standard": "saya",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kaway",
+    "standard": "saya",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dimo",
+    "standard": "awak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "demmo",
+    "standard": "awak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "demo mu",
+    "standard": "awak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "noh",
+    "standard": "hendak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "nok nok",
+    "standard": "hendak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "manor",
+    "standard": "mana",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "mane",
+    "standard": "mana",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bako",
+    "standard": "kenapa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bakpoh",
+    "standard": "kenapa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bakapo",
+    "standard": "kenapa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "gmano",
+    "standard": "bagaimana",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "guano mano",
+    "standard": "bagaimana",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sgat",
+    "standard": "sangat",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "songat",
+    "standard": "sangat",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "snget",
+    "standard": "sangat",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "makeh",
+    "standard": "makan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "make doh",
+    "standard": "sudah makan",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dhoh",
+    "standard": "sudah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "doh doh",
+    "standard": "sudah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tidor",
+    "standard": "tidur",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tidoq",
+    "standard": "tidur",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kalek",
+    "standard": "balik",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "keli",
+    "standard": "balik",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "umok",
+    "standard": "rumah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "umoh doh",
+    "standard": "rumah sudah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bnyak",
+    "standard": "banyak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bannyok",
+    "standard": "banyak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "cecek",
+    "standard": "cakap",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kekcek",
+    "standard": "cakap",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dengo",
+    "standard": "dengar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dengak",
+    "standard": "dengar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tenok",
+    "standard": "tengok",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "tenguk",
+    "standard": "tengok",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "pighit",
+    "standard": "duit",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "piting",
+    "standard": "duit",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "sebok",
+    "standard": "sibuk",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bruno",
+    "standard": "rosak",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghapoh",
+    "standard": "cepat",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kapoh",
+    "standard": "cepat",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "payoh",
+    "standard": "payah",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "biyo",
+    "standard": "biar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "biyok",
+    "standard": "biar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "basoh",
+    "standard": "cuci",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bak",
+    "standard": "bapa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "pah",
+    "standard": "bapa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "yok",
+    "standard": "mari",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "maghik",
+    "standard": "datang",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dokpe",
+    "standard": "tak apa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dok pe",
+    "standard": "tak apa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bue gapo",
+    "standard": "buat apa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "buat gapo",
+    "standard": "buat apa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "bulleh",
+    "standard": "boleh",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "boh",
+    "standard": "boleh",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jupok",
+    "standard": "jumpa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "jumpe",
+    "standard": "jumpa",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "oghang ghilo",
+    "standard": "orang gila",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kecik kecik",
+    "standard": "kecil kecil",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "besok besor",
+    "standard": "besar",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "dopok",
+    "standard": "faham",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghajok",
+    "standard": "kerja",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "kejeh",
+    "standard": "kerja",
+    "type": "word",
+    "verified": false
+  },
+  {
+    "dialect": "ghok mano",
+    "standard": "yang mana",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "gi mano",
+    "standard": "pergi mana",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "bilo nok maghi",
+    "standard": "bila hendak datang",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "nok ke mano",
+    "standard": "hendak ke mana",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "tubik umoh",
+    "standard": "keluar rumah",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "maghi sini",
+    "standard": "datang sini",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "dok bulih make",
+    "standard": "tidak boleh makan",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "doh tido",
+    "standard": "sudah tidur",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "lom tawo",
+    "standard": "belum tahu",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "nok gi mano loni",
+    "standard": "hendak pergi mana sekarang",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "bakpo dok make",
+    "standard": "kenapa tidak makan",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "ambo kawe",
+    "standard": "saya",
+    "type": "phrase",
+    "verified": false
+  },
+  {
+    "dialect": "kawe nok kelik",
+    "standard": "saya hendak balik",
+    "type": "phrase",
+    "verified": false
+  }
 ]
