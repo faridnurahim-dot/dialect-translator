@@ -247,7 +247,13 @@ async function saveHistory(sourceText, targetText) {
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 const SILENCE_STOP_MS = 1800;    // auto-stop after this much silence post-speech
 const MAX_RECORDING_MS = 30000;  // hard cap
+// When the backend AI STT is configured, the browser recognizer MUST NOT run:
+// on many Android Chrome devices SpeechRecognition takes the mic exclusively,
+// so the parallel MediaRecorder captures silence and every recording after
+// the first one hears nothing. The preview is only needed as a fallback.
+let HAS_AI_STT = false;
 let recog = null;
+let lastPreviewText = ""; // last interim text from the browser recognizer (fallback path)
 let mediaStream = null;
 let mediaRecorder = null;
 let audioChunks = [];
@@ -317,6 +323,7 @@ async function startListening() {
 
   state.listening = true;
   spokeAtLeastOnce = false;
+  lastPreviewText = "";
   setMicBusy(true);
   setMicHint("Listening (Kecek Kelate)...", true);
 
@@ -332,8 +339,9 @@ async function startListening() {
     };
   }
 
-  // 2. Web Speech API as live interim preview only (best effort, Chrome)
-  if (SpeechRec) {
+  // 2. Web Speech API as live interim preview only (best effort, Chrome),
+  //    and only when the backend AI STT is not available to handle the audio
+  if (SpeechRec && !HAS_AI_STT) {
     try {
       recog = new SpeechRec();
       recog.lang = "ms-MY";
@@ -344,7 +352,10 @@ async function startListening() {
           .map((r) => r[0].transcript)
           .join(" ")
           .trim();
-        if (interim) $("#voice-src-text").textContent = interim;
+        if (interim) {
+          lastPreviewText = interim;
+          $("#voice-src-text").textContent = interim;
+        }
       };
       recog.onerror = () => {}; // preview only — final result comes from the backend
       recog.start();
@@ -462,9 +473,17 @@ async function onRecordingStopped() {
     const res = await API.transcribeVoice(blob);
     transcript = res.transcript;
   } catch {
-    // Backend AI STT unavailable (not configured / offline) -> fall back to the
-    // Web Speech preview text, which the backend phonetically normalizes.
-    if (interimText && interimText !== "\u00A0") transcript = interimText;
+    // One retry: free-tier STT APIs rate-limit per minute, so a single
+    // retry a moment later usually succeeds instead of failing the user
+    try {
+      await new Promise(r => setTimeout(r, 2500));
+      const res = await API.transcribeVoice(blob);
+      transcript = res.transcript;
+    } catch {
+      // Backend AI STT unavailable (rate limited / offline) -> fall back to
+      // the last Web Speech preview text captured during the recording
+      transcript = lastPreviewText || null;
+    }
   }
 
   if (!transcript) {
@@ -634,6 +653,9 @@ for (const id of ["nav-chat", "nav-chat-2", "nav-chat-3"]) {
 initTheme();
 refreshLabels();
 updateNav();
+// Ask the server once whether AI STT is available; if yes, the browser
+// recognizer stays off for the whole session (see HAS_AI_STT note above)
+fetch("/api/health").then(r => r.json()).then(h => { HAS_AI_STT = !!h.stt_configured; }).catch(() => {});
 
 /* PWA service worker */
 if ("serviceWorker" in navigator) {

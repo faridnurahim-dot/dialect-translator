@@ -1,5 +1,5 @@
 /* sw.js - minimal service worker: network-first with offline fallback for the shell */
-const CACHE = "kelantan-v4";
+const CACHE = "kelantan-v5";
 // The SW is served from /static/sw.js, so all paths must be root-relative
 const SHELL = [
   "/app",
