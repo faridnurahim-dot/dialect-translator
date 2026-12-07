@@ -1,4 +1,5 @@
-<img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/0d600e06-6963-406f-814c-f27816b57f52" /># Kelantan Dialect Translator
+
+" /># Kelantan Dialect Translator
 
 Tap the mic, speak Kelantanese, and see standard Malay text. Press the swap button to go the other way (standard Malay → Kelantanese). Built for the IlmuCode hackathon.
 
