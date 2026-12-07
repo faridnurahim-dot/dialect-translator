@@ -3,18 +3,19 @@
    ============================================================ */
 :root,
 html[data-theme="light"] {
-  --bg-primary: #D90000;
-  --surface-card: rgba(255, 255, 255, 0.16);
-  --surface-card-hover: rgba(255, 255, 255, 0.24);
-  --surface-input: rgba(255, 255, 255, 0.16);
-  --border-subtle: rgba(255, 255, 255, 0.35);
+  --bg-primary: #880000;
+  --bg-gradient: linear-gradient(180deg, #E60000 0%, #880000 26%);
+  --surface-card: rgba(64, 0, 0, 0.75);
+  --surface-card-hover: #520000;
+  --surface-input: rgba(64, 0, 0, 0.75);
+  --border-subtle: rgba(230, 0, 0, 0.45);
   --text-primary: #FFFFFF;
-  --text-secondary: rgba(255, 255, 255, 0.75);
-  --accent-btn-bg: #FFFFFF;
-  --accent-btn-icon: #D90000;
-  --nav-icon-bg: rgba(255, 255, 255, 0.15);
-  --nav-icon-active: #FFFFFF;
-  --mic-bg: rgba(255, 255, 255, 0.2);
+  --text-secondary: rgba(255, 255, 255, 0.78);
+  --accent-btn-bg: #E60000;
+  --accent-btn-icon: #FFFFFF;
+  --nav-icon-bg: #400000;
+  --nav-icon-active: #E60000;
+  --mic-bg: #E60000;
 }
 
 html[data-theme="dark"] {
@@ -59,6 +60,8 @@ body {
   display: flex;
   flex-direction: column;
 }
+/* Light mode: subtle E60000 header fading into the 880000 body */
+html[data-theme="light"] .phone { background: var(--bg-gradient); }
 
 @media (min-width: 480px) and (min-height: 720px) {
   .phone { height: 880px; max-height: 94vh; border-radius: 36px; box-shadow: 0 20px 60px rgba(0,0,0,0.55); }
@@ -383,7 +386,7 @@ html[data-theme="dark"] .swap-float { border: 2px solid var(--accent-btn-bg); }
 .nav-btn svg { width: 22px; height: 22px; }
 .nav-btn.active {
   background: var(--nav-icon-active);
-  color: var(--bg-primary);
+  color: #FFFFFF;
 }
 html[data-theme="dark"] .nav-btn.active { color: #fff; }
 .nav-btn:active { transform: scale(0.9); }
