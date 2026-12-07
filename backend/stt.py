@@ -107,6 +107,9 @@ def _post_chat_audio(audio_b64: str, content_type: str) -> str | None:
         },
         timeout=STT_TIMEOUT,
     )
+    if response.status_code != 200:
+        # log Gemini's actual error so failures are diagnosable in Render logs
+        print(f"[stt] chat audio HTTP {response.status_code}: {response.text[:500]}")
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"].strip() or None
 

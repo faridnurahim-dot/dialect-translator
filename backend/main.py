@@ -68,8 +68,8 @@ FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__fi
 if os.path.isdir(FRONTEND_DIR):
     app.mount("/static", StaticFiles(directory=FRONTEND_DIR, html=True), name="static")
 
-    @app.get("/")
-    @app.get("/app")
+    @app.api_route("/", methods=["GET", "HEAD"])
+    @app.api_route("/app", methods=["GET", "HEAD"])
     def frontend():
         return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
 else:
