@@ -175,6 +175,17 @@ def _is_daily_quota_error(error: Exception) -> bool:
 # rest of the process lifetime so requests fail over without wasted retries
 _daily_exhausted: set[str] = set()
 
+# After a total transcription failure (all models failed, e.g. per-minute RPM
+# limits), pause STT briefly so /api/health can tell the client to fall back
+# to the browser recognizer instead of sending audio into another dead wait
+_stt_cooldown_until = 0.0
+STT_COOLDOWN_SECONDS = 15.0
+
+
+def stt_available() -> bool:
+    """False while STT is cooling down after a total failure."""
+    return is_configured() and time.time() >= _stt_cooldown_until
+
 
 def transcribe_audio(audio: bytes, content_type: str) -> str | None:
     """Returns the Kelantanese transcript, or None if STT is unavailable/failed."""
@@ -214,6 +225,8 @@ def transcribe_audio(audio: bytes, content_type: str) -> str | None:
                 break
             if retry == 0:
                 time.sleep(2.5)
+    global _stt_cooldown_until
+    _stt_cooldown_until = time.time() + STT_COOLDOWN_SECONDS
     return None
 
 

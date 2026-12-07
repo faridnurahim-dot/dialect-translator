@@ -251,7 +251,11 @@ const MAX_RECORDING_MS = 30000;  // hard cap
 // on many Android Chrome devices SpeechRecognition takes the mic exclusively,
 // so the parallel MediaRecorder captures silence and every recording after
 // the first one hears nothing. The preview is only needed as a fallback.
+// sttUp tracks live backend availability: when a transcription fails (rate
+// limits / quota) we poll /api/health and switch the mic to the browser
+// recognizer until the backend recovers — never both paths at once.
 let HAS_AI_STT = false;
+let sttUp = false;
 let recog = null;
 let lastPreviewText = ""; // last interim text from the browser recognizer (fallback path)
 let mediaStream = null;
@@ -339,9 +343,11 @@ async function startListening() {
     };
   }
 
-  // 2. Web Speech API as live interim preview only (best effort, Chrome),
-  //    and only when the backend AI STT is not available to handle the audio
-  if (SpeechRec && !HAS_AI_STT) {
+  // 2. Web Speech API as live preview + fallback transcript. Only one mic
+  //    consumer runs at a time: browser recognizer when the AI STT is down
+  //    (rate limits / quota), otherwise it must stay off (Android Chrome
+  //    gives SpeechRecognition exclusive mic access -> recorder gets silence)
+  if (SpeechRec && HAS_AI_STT && !sttUp) {
     try {
       recog = new SpeechRec();
       recog.lang = "ms-MY";
@@ -472,23 +478,27 @@ async function onRecordingStopped() {
   try {
     const res = await API.transcribeVoice(blob);
     transcript = res.transcript;
+    sttUp = true;
   } catch {
-    // One retry: free-tier STT APIs rate-limit per minute, so a single
-    // retry a moment later usually succeeds instead of failing the user
+    // One fast retry, then switch the mic to the browser recognizer until
+    // the backend recovers (health polls keep sttUp fresh)
     try {
-      await new Promise(r => setTimeout(r, 2500));
+      await new Promise(r => setTimeout(r, 1500));
       const res = await API.transcribeVoice(blob);
       transcript = res.transcript;
+      sttUp = true;
     } catch {
-      // Backend AI STT unavailable (rate limited / offline) -> fall back to
-      // the last Web Speech preview text captured during the recording
+      sttUp = false;
+      probeStt(); // refresh availability in the background; don't block the user
       transcript = lastPreviewText || null;
     }
   }
 
   if (!transcript) {
     setMicHint("Tap to speak " + LANGS[srcLang()].name, false);
-    toast("Suara kurang jelas, cuba cakap dekat sedikit dengan mikrofon");
+    toast(sttUp
+      ? "Suara kurang jelas, cuba cakap dekat sedikit dengan mikrofon"
+      : "Penukaran suara sedang sibuk (had kadar) — cuba lagi sebentar lagi");
     return;
   }
 
@@ -653,9 +663,19 @@ for (const id of ["nav-chat", "nav-chat-2", "nav-chat-3"]) {
 initTheme();
 refreshLabels();
 updateNav();
-// Ask the server once whether AI STT is available; if yes, the browser
-// recognizer stays off for the whole session (see HAS_AI_STT note above)
-fetch("/api/health").then(r => r.json()).then(h => { HAS_AI_STT = !!h.stt_configured; }).catch(() => {});
+// Ask the server whether AI STT is available right now; re-checked whenever
+// a transcription fails so the mic can switch to the browser recognizer
+function probeStt() {
+  return fetch("/api/health")
+    .then(r => r.json())
+    .then(h => {
+      HAS_AI_STT = !!h.stt_configured;
+      sttUp = HAS_AI_STT;
+      return sttUp;
+    })
+    .catch(() => { sttUp = false; return false; });
+}
+probeStt();
 
 /* PWA service worker */
 if ("serviceWorker" in navigator) {

@@ -81,9 +81,11 @@ else:
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "ai_configured": llm.is_configured(), "stt_configured": stt.is_configured()}
-
-
+    return {
+        "status": "ok",
+        "ai_configured": llm.is_configured(),
+        "stt_configured": stt.stt_available(),
+    }
 @app.post("/api/transcribe-voice")
 async def api_transcribe_voice(request: Request, audio: UploadFile | None = File(None)):
     """
