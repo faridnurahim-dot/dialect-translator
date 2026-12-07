@@ -1,5 +1,5 @@
 /* sw.js - minimal service worker: network-first with offline fallback for the shell */
-const CACHE = "kelantan-v1";
+const CACHE = "kelantan-v2";
 const SHELL = ["app", "style.css", "app.js", "manifest.json", "icons/icon.svg"];
 
 self.addEventListener("install", (e) => {

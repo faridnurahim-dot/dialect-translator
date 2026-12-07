@@ -255,17 +255,30 @@ function setMicBusy(busy) {
   btn.classList.toggle("busy", !!busy);
 }
 
+function resetMicUI() {
+  // single place that releases the "listening" UI state, so no path
+  // can leave the mic button stuck after a recording ends or errors
+  state.listening = false;
+  setMicBusy(false);
+  setMicHint("Tap to speak " + LANGS[srcLang()].name, false);
+}
+
 async function startListening() {
+  if (state.listening) return; // already recording — ignore double taps
+
   // 1. Request mic with acoustic cleanup for clearer dialect capture
   try {
     mediaStream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
     });
   } catch (err) {
+    cleanupRecording(); // release anything half-open from a failed attempt
     if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
       toast("Microphone blocked — allow access in browser settings");
     } else if (err && err.name === "NotFoundError") {
       toast("No microphone found on this device");
+    } else if (err && err.name === "NotReadableError") {
+      toast("Mic is busy in another app — close it and try again");
     } else {
       toast("Could not start microphone");
     }
@@ -276,6 +289,18 @@ async function startListening() {
   spokeAtLeastOnce = false;
   setMicBusy(true);
   setMicHint("Listening (Kecek Kelate)...", true);
+
+  // If the OS or another app cuts the mic track, release cleanly instead of
+  // leaving the app stuck in listening mode
+  for (const track of mediaStream.getAudioTracks()) {
+    track.onended = () => {
+      if (state.listening) {
+        cleanupRecording();
+        resetMicUI();
+        toast("Mic disconnected — tap to speak again");
+      }
+    };
+  }
 
   // 2. Web Speech API as live interim preview only (best effort, Chrome)
   if (SpeechRec) {
@@ -303,10 +328,17 @@ async function startListening() {
   } catch {
     toast("Recording not supported in this browser");
     cleanupRecording();
+    resetMicUI();
     return;
   }
   mediaRecorder.ondataavailable = (e) => {
     if (e.data && e.data.size > 0) audioChunks.push(e.data);
+  };
+  mediaRecorder.onerror = () => {
+    // recorder died mid-session: stop everything and unstick the button
+    cleanupRecording();
+    resetMicUI();
+    toast("Recording error — tap mic to try again");
   };
   mediaRecorder.onstop = onRecordingStopped;
   mediaRecorder.start(250);
@@ -314,6 +346,7 @@ async function startListening() {
   // Auto-silence detection: measure mic level, stop after 1.8s of quiet once speech started
   try {
     audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioContext.state === "suspended") audioContext.resume().catch(() => {});
     const source = audioContext.createMediaStreamSource(mediaStream);
     analyser = audioContext.createAnalyser();
     analyser.fftSize = 512;
@@ -328,6 +361,7 @@ async function startListening() {
       if (rms > 0.02) {
         spokeAtLeastOnce = true;
         clearTimeout(silenceTimer);
+        silenceTimer = null;
       } else if (spokeAtLeastOnce && !silenceTimer) {
         silenceTimer = setTimeout(() => stopListening(), SILENCE_STOP_MS);
       }
@@ -342,12 +376,16 @@ async function startListening() {
 function stopListening() {
   clearTimeout(silenceTimer);
   silenceTimer = null;
-  if (mediaRecorder && mediaRecorder.state !== "inactive") {
-    try { mediaRecorder.stop(); } catch {}
-  } else {
-    cleanupRecording();
+  if (mediaRecorder && mediaRecorder.state === "recording") {
+    try {
+      mediaRecorder.stop(); // onstop -> onRecordingStopped finishes up
+      return;
+    } catch { /* fall through to full cleanup */ }
   }
-  if (recog) { try { recog.stop(); } catch {} }
+  // Recorder already inactive (errored/ended) — release everything now,
+  // otherwise state.listening stays true and the mic button is stuck
+  cleanupRecording();
+  resetMicUI();
 }
 
 function cleanupRecording() {
@@ -370,19 +408,19 @@ function cleanupRecording() {
 }
 
 async function onRecordingStopped() {
-  cleanupRecording();
-  state.listening = false;
-  setMicBusy(false);
-
-  const blob = new Blob(audioChunks, { type: mediaRecorder ? mediaRecorder.mimeType : "audio/webm" });
+  // Capture the blob and mime type BEFORE cleanup nulls the recorder
+  const mimeType = mediaRecorder ? mediaRecorder.mimeType : "audio/webm";
+  const blob = new Blob(audioChunks, { type: mimeType || "audio/webm" });
   audioChunks = [];
+
+  cleanupRecording();
+  resetMicUI();
   const srcEl = $("#voice-src-text");
   const tgtEl = $("#voice-tgt-text");
   const interimText = srcEl.textContent.trim();
 
   // Too quiet / nothing captured
   if (!blob.size || blob.size < 2000 || (!spokeAtLeastOnce && !interimText)) {
-    setMicHint("Tap to speak " + LANGS[srcLang()].name, false);
     toast("Suara kurang jelas, cuba cakap dekat sedikit dengan mikrofon");
     return;
   }
