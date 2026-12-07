@@ -35,6 +35,16 @@ load_dotenv()
 STT_API_KEY = os.getenv("STT_API_KEY", os.getenv("LLM_API_KEY", "")).strip()
 STT_BASE_URL = os.getenv("STT_BASE_URL", os.getenv("LLM_BASE_URL", "")).strip().rstrip("/")
 STT_MODEL = os.getenv("STT_MODEL", "gemini-3.5-flash").strip()
+# Model for the Whisper-style multipart /audio/transcriptions endpoint
+# (used by providers like Groq/OpenAI where audio goes through Whisper).
+STT_WHISPER_MODEL = os.getenv("STT_WHISPER_MODEL", "whisper-large-v3").strip()
+# Bias prompt for Whisper transcription (short: Whisper prompts max ~224 tokens)
+STT_WHISPER_PROMPT = os.getenv(
+    "STT_WHISPER_PROMPT",
+    "Kelantanese Malay (Kecek Kelate) conversation. Use dialect spellings: "
+    "gapo, kawe, ambo, demo, mu, nok, gi, mano, dok, doh, make, kelik, umoh, "
+    "kecek, tido, guano, bakpo, bilo, sngat, sedak, laok, pitis, dokde, bulih.",
+)
 # Free-tier daily quotas are per-model, so a second model keeps voice working
 # after the primary model's daily request limit is used up.
 STT_FALLBACK_MODEL = os.getenv("STT_FALLBACK_MODEL", "gemini-3.5-flash-lite").strip()
@@ -160,9 +170,9 @@ def _post_whisper(audio: bytes, content_type: str) -> str | None:
             headers={"Authorization": f"Bearer {STT_API_KEY}"},
             files={"file": (f"speech.{ext}", audio, content_type)},
             data={
-                "model": STT_MODEL,
+                "model": STT_WHISPER_MODEL,
                 "language": "ms",
-                "prompt": _build_prompt(),
+                "prompt": STT_WHISPER_PROMPT,
                 "temperature": "0",
             },
         )
@@ -205,14 +215,17 @@ def transcribe_audio(audio: bytes, content_type: str) -> str | None:
     models = [STT_MODEL]
     if STT_FALLBACK_MODEL and STT_FALLBACK_MODEL != STT_MODEL:
         models.append(STT_FALLBACK_MODEL)
+    # Whisper-only providers (Groq/OpenAI) reject input_audio in chat, so
+    # skip straight to the multipart endpoint instead of wasting two calls
+    whisper_only = "whisper" in STT_MODEL.lower() or STT_BASE_URL.endswith("api.groq.com")
     for model in models:
         if model in _daily_exhausted:
             continue  # daily quota gone: fail over immediately, no retries
         for retry in range(2):  # free tier RPM limit: one quick retry after a 429
-            for attempt, args in (
-                (_post_chat_audio, (audio_b64, content_type, model)),
-                (_post_whisper, (audio, content_type)),
-            ):
+            attempts = [(_post_whisper, (audio, content_type))]
+            if not whisper_only:
+                attempts.insert(0, (_post_chat_audio, (audio_b64, content_type, model)))
+            for attempt, args in attempts:
                 try:
                     return attempt(*args)
                 except Exception as error:
