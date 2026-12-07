@@ -1,5 +1,6 @@
 
-" /># Kelantan Dialect Translator
+Kelantan Dialect Translator
+KELANTANIFY
 
 Tap the mic, speak Kelantanese, and see standard Malay text. Press the swap button to go the other way (standard Malay → Kelantanese). Built for the IlmuCode hackathon.
 
