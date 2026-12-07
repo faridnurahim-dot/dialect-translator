@@ -23,6 +23,7 @@ import base64
 import json
 import os
 import re
+import wave
 from pathlib import Path
 
 import httpx
@@ -134,6 +135,12 @@ def transcribe_audio(audio: bytes, content_type: str) -> str | None:
     if not is_configured() or not audio:
         return None
 
+    # Browsers record webm/opus, which Gemini's input_audio does not accept.
+    # Convert any container/codec to 16kHz mono WAV first (no-op for wav).
+    audio, content_type = _ensure_wav(audio, content_type)
+    if audio is None:
+        return None
+
     audio_b64 = base64.b64encode(audio).decode()
     for attempt, args in (
         (_post_chat_audio, (audio_b64, content_type)),
@@ -144,6 +151,36 @@ def transcribe_audio(audio: bytes, content_type: str) -> str | None:
         except Exception as error:
             print(f"[stt] {attempt.__name__} failed: {error}")
     return None
+
+
+def _ensure_wav(audio: bytes, content_type: str) -> tuple[bytes | None, str]:
+    """
+    Convert compressed browser audio (webm/opus, mp4/aac) to 16kHz mono WAV
+    using PyAV. Returns the input unchanged when it is already WAV or when
+    conversion is impossible (caller will try it as-is).
+    """
+    if "wav" in (content_type or "") and audio[:4] == b"RIFF":
+        return audio, "audio/wav"
+    try:
+        import av
+        import io
+
+        input_ = av.open(io.BytesIO(audio))
+        resampler = av.AudioResampler(format="s16", layout="mono", rate=16000)
+        pcm = bytearray()
+        for frame in input_.decode(audio=0):
+            for chunk in resampler.resample(frame):
+                pcm.extend(memoryview(chunk.planes[0]).tobytes())
+        out = io.BytesIO()
+        with wave.open(out, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(16000)
+            w.writeframes(bytes(pcm))
+        return out.getvalue(), "audio/wav"
+    except Exception as error:
+        print(f"[stt] wav conversion failed ({error}); trying original bytes")
+        return audio, content_type or "audio/webm"
 
 
 # --- Phonetic post-processing: standard spellings -> Kelantanese spelling ---

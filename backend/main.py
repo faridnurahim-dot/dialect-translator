@@ -10,7 +10,7 @@ import os
 from typing import Literal
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -84,19 +84,27 @@ def health():
 
 
 @app.post("/api/transcribe-voice")
-async def api_transcribe_voice(audio: UploadFile = File(...)):
+async def api_transcribe_voice(request: Request, audio: UploadFile | None = File(None)):
     """
-    AI transcription tuned for spoken Kelantanese. Receives the MediaRecorder
-    blob (audio/webm or audio/mp4) and returns the Kecek Kelate transcript.
+    AI transcription tuned for spoken Kelantanese. Accepts the audio either
+    as a multipart file upload (field "audio") or as a raw request body
+    (audio/webm / audio/mp4), which is what fetch(body: Blob) sends.
     """
-    if not stt.is_configured():
-        raise HTTPException(status_code=503, detail="AI speech-to-text is not configured (set STT_API_KEY / STT_BASE_URL)")
-    audio_bytes = await audio.read()
+    content_type = None
+    if audio is not None:
+        audio_bytes = await audio.read()
+        content_type = audio.content_type
+    else:
+        # raw Blob body: no multipart form, content-type is the blob's type
+        audio_bytes = await request.body()
+        content_type = request.headers.get("content-type", "")
+        if "json" in content_type:
+            raise HTTPException(status_code=422, detail="Send audio as multipart file or raw audio body")
     if not audio_bytes:
         raise HTTPException(status_code=400, detail="Audio is empty")
     if len(audio_bytes) > 15 * 1024 * 1024:
         raise HTTPException(status_code=413, detail="Recording too long (max 15 MB)")
-    transcript = stt.transcribe_audio(audio_bytes, audio.content_type or "audio/webm")
+    transcript = stt.transcribe_audio(audio_bytes, content_type or "audio/webm")
     if not transcript:
         raise HTTPException(status_code=502, detail="Transcription failed upstream")
     return {

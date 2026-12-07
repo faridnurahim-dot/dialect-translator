@@ -1,6 +1,13 @@
 /* sw.js - minimal service worker: network-first with offline fallback for the shell */
-const CACHE = "kelantan-v2";
-const SHELL = ["app", "style.css", "app.js", "manifest.json", "icons/icon.svg"];
+const CACHE = "kelantan-v3";
+// The SW is served from /static/sw.js, so all paths must be root-relative
+const SHELL = [
+  "/app",
+  "/static/style.css",
+  "/static/app.js",
+  "/static/manifest.json",
+  "/static/icons/icon.svg",
+];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
