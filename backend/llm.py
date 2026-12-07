@@ -98,14 +98,14 @@ def _call_provider(prompt: str) -> str:
     return response.json()["choices"][0]["message"]["content"]
 
 
-def _parse_json(reply: str) -> dict:
+def _parse_json(reply: str, key: str = "translation") -> dict:
     """AI models sometimes wrap JSON in ```json ... ``` or add extra words. Dig it out."""
     match = re.search(r"\{.*\}", reply, re.DOTALL)
     if not match:
         raise ValueError("No JSON found in AI reply")
     data = json.loads(match.group(0))
-    if "translation" not in data:
-        raise ValueError("AI reply has no 'translation' field")
+    if key not in data:
+        raise ValueError(f"AI reply has no '{key}' field")
     return data
 
 
@@ -125,4 +125,43 @@ def translate_with_llm(text: str, direction: str, matches: list[dict]) -> dict |
         }
     except Exception as error:  # network error, quota, bad JSON, etc.
         print(f"[llm] AI call failed, using dictionary fallback: {error}")
+        return None
+
+
+def reconstruct_speech(transcript: str, glossary: str) -> str | None:
+    """
+    The browser speech recognizer only knows standard Malay, so spoken
+    Kelantanese comes back as a standard-Malay transcription that often
+    picks the WRONG words (it never writes "gapo", "nok" or "kecek").
+    Ask the AI to reconstruct the Kelantanese sentence the speaker
+    actually said. Returns None if the AI is not configured or fails.
+    """
+    if not is_configured():
+        return None
+    prompt = f"""A speech recognizer that only understands standard Malay (Bahasa Melayu baku)
+transcribed a person speaking Kelantanese Malay (loghat Kelate). Because it does not know
+the dialect, it chose standard Malay words that approximate the SOUNDS, and often picked
+wrong words entirely.
+
+Reconstruct the sentence the speaker most likely said, in Kelantanese spelling
+(e.g. gapo, demo, nok, kecek, make, gi, mano, dok, kelik, umoh).
+
+Kelantanese sound changes to keep in mind: final consonants are weakened or dropped
+(pergi -> gi, makan -> make, sudah -> doh), a -> o in some words (apa -> gapo, mana -> mano),
+r -> y (rumah -> umoh, baru -> baru/bagha), standard "saya" is ambo/kawe, "awak" is demo/mu,
+"tidak" is dok, "hendak" is nok.
+
+Standard -> Kelantanese glossary:
+{glossary}
+
+Return ONLY JSON: {{"kelantanese": "..."}}
+
+Transcript: {transcript}"""
+    try:
+        reply = _call_provider(prompt)
+        data = _parse_json(reply, key="kelantanese")
+        text = str(data.get("kelantanese", "")).strip()
+        return text or None
+    except Exception as error:
+        print(f"[llm] speech reconstruction failed, using dictionary fallback: {error}")
         return None

@@ -8,16 +8,31 @@ Steps:
 """
 
 from dictionary import dictionary
-from llm import translate_with_llm
+from llm import reconstruct_speech, translate_with_llm
+
+
+def _glossary() -> str:
+    """Standard -> dialect lines used to guide the speech reconstruction."""
+    lines = []
+    for std, info in dictionary.tables["std_to_kel"].items():
+        line = f"- {std} = {info['target']}"
+        if info["alt"]:
+            line += f" (also: {', '.join(info['alt'])})"
+        lines.append(line)
+    return "\n".join(lines)
 
 
 def speech_normalize(text: str) -> str:
     """
     The browser's speech recognizer only understands standard Malay, so a
     spoken "gapo" comes back transcribed as "apa", "nok" as "nak", etc.
-    Map those standard spellings back to their dialect spellings using the
-    reverse (std -> kel) table, so the kel -> std pipeline can match them.
+    Ask the AI to reconstruct the actual Kelantanese sentence; if the AI is
+    unavailable, map standard spellings back to dialect words using the
+    reverse (std -> kel) table.
     """
+    reconstructed = reconstruct_speech(text, _glossary())
+    if reconstructed:
+        return reconstructed
     segments = dictionary.analyze(text, "std_to_kel")
     output = [s["target"] if s["target"] else s["source"] for s in segments]
     return " ".join(output)
