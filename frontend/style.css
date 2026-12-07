@@ -226,28 +226,6 @@ html[data-theme="dark"] .mic-big { color: #fff; }
 }
 .mic-hint { color: var(--text-primary); font-size: 14px; }
 .mic-hint.listening { font-weight: 700; }
-
-/* Auto-speak toggle */
-.autospeak-toggle {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  border: 1px solid var(--border-subtle);
-  background: var(--surface-card);
-  color: var(--text-secondary);
-  border-radius: 999px;
-  padding: 7px 14px;
-  font-size: 12px;
-  font-weight: 600;
-  font-family: inherit;
-  cursor: pointer;
-}
-.autospeak-toggle svg { width: 15px; height: 15px; }
-.autospeak-toggle[aria-pressed="true"] {
-  background: var(--accent-btn-bg);
-  border-color: transparent;
-  color: var(--accent-btn-icon);
-}
 .mic-big.busy svg { animation: pulse 1s ease-in-out infinite; }
 
 /* ---------- Chat screen ---------- */

@@ -44,7 +44,6 @@ const state = {
   screen: "voice", // voice | chat | history
   returnScreen: "voice",
   listening: false,
-  autoSpeak: false, // speak translations automatically after voice flow
   lastVoice: null, // { sourceLang, targetLang, sourceText, targetText }
 };
 
@@ -419,7 +418,6 @@ async function doTranslateVoice(text) {
     const res = await API.translate(text, state.kelToStd ? "kel_to_std" : "std_to_kel", true);
     $("#voice-tgt-text").textContent = res.translation;
     saveHistory(text, res.translation);
-    if (state.autoSpeak) speak(res.translation);
   } catch {
     toast("Translation failed — is the server running?");
   }
@@ -431,13 +429,6 @@ $("#btn-mic").addEventListener("click", () => {
   } else {
     startListening();
   }
-});
-
-/* Auto-speak toggle: play translated audio after the voice flow */
-$("#btn-autospeak").addEventListener("click", () => {
-  state.autoSpeak = !state.autoSpeak;
-  $("#btn-autospeak").setAttribute("aria-pressed", String(state.autoSpeak));
-  toast(state.autoSpeak ? "Auto-speak on" : "Auto-speak off");
 });
 
 /* ---------- Swaps ---------- */
