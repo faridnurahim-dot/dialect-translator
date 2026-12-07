@@ -24,12 +24,25 @@ def _glossary() -> str:
 
 def speech_normalize(text: str) -> str:
     """
-    The browser's speech recognizer only understands standard Malay, so a
-    spoken "gapo" comes back transcribed as "apa", "nok" as "nak", etc.
-    Ask the AI to reconstruct the actual Kelantanese sentence; if the AI is
-    unavailable, map standard spellings back to dialect words using the
-    reverse (std -> kel) table.
+    Mic input arrives here. Two cases:
+    - AI STT transcript: already in Kelantanese spelling (stt.py biases the
+      model to our dictionary), so just fix any stray standard spellings
+      via the phonetic map and skip the extra AI round-trip.
+    - Web Speech fallback transcript: standard-Malay spelling with often
+      wrong words; ask the AI to reconstruct the Kelantanese sentence,
+      falling back to the reverse dictionary mapping if the AI is down.
     """
+    from stt import phonetic_to_kelantanese
+
+    normalized = phonetic_to_kelantanese(text)
+    matches = dictionary.find_matches(normalized, "kel_to_std")
+    unknown = [s for s in normalized.lower().split() if s.strip(".,!?")]
+    known = {m["source"] for m in matches}
+    unknown_words = [w for w in unknown if w not in known]
+    # Mostly dialect already: no need for the reconstruction round-trip
+    if matches and len(unknown_words) <= max(1, len(unknown) // 3):
+        return normalized
+
     reconstructed = reconstruct_speech(text, _glossary())
     if reconstructed:
         return reconstructed
