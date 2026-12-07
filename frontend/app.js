@@ -11,6 +11,15 @@ const API = {
       if (!r.ok) throw new Error("Translate failed (" + r.status + ")");
       return r.json();
     }),
+  transcribeVoice: (blob) =>
+    fetch("/api/transcribe-voice", {
+      method: "POST",
+      headers: { "Content-Type": blob.type || "audio/webm" },
+      body: blob,
+    }).then(r => {
+      if (!r.ok) throw new Error("Transcribe failed (" + r.status + ")");
+      return r.json();
+    }),
   history: () => fetch("/api/history").then(r => r.json()),
   addHistory: (entry) =>
     fetch("/api/history", {
@@ -35,6 +44,7 @@ const state = {
   screen: "voice", // voice | chat | history
   returnScreen: "voice",
   listening: false,
+  autoSpeak: false, // speak translations automatically after voice flow
   lastVoice: null, // { sourceLang, targetLang, sourceText, targetText }
 };
 
@@ -121,7 +131,7 @@ function refreshLabels() {
   $("#chat-card-src-label").textContent = s.upper;
   $("#chat-card-tgt-label").textContent = t.upper;
   $("#mic-hint").textContent = state.listening
-    ? "Listening..."
+    ? "Listening (Kecek Kelate)..."
     : "Tap to speak " + s.name;
   $("#chat-input").placeholder = "Type " + s.name + "...";
 }
@@ -215,73 +225,219 @@ async function saveHistory(sourceText, targetText) {
   } catch { /* offline: skip */ }
 }
 
-/* ---------- Voice screen: mic (Web Speech API) ---------- */
+/* ---------- Voice screen: mic ----------
+   Primary path: MediaRecorder -> POST /api/transcribe-voice (AI STT tuned
+   for Kecek Kelate) -> /api/translate. Web Speech API runs in parallel only
+   as a live interim visual preview; its transcript is used as fallback when
+   the backend AI STT is not configured or fails. */
 const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+const SILENCE_STOP_MS = 1800;    // auto-stop after this much silence post-speech
+const MAX_RECORDING_MS = 30000;  // hard cap
 let recog = null;
+let mediaStream = null;
+let mediaRecorder = null;
+let audioChunks = [];
+let audioContext = null;
+let analyser = null;
+let silenceTimer = null;
+let maxTimer = null;
+let rafId = null;
+let spokeAtLeastOnce = false;
 
-function startListening() {
-  if (!SpeechRec) {
-    toast("Voice input needs Chrome/Edge");
+function setMicHint(text, listening) {
+  const hint = $("#mic-hint");
+  hint.textContent = text;
+  hint.classList.toggle("listening", !!listening);
+}
+
+function setMicBusy(busy) {
+  const btn = $("#btn-mic");
+  btn.classList.toggle("listening", busy);
+  btn.classList.toggle("busy", !!busy);
+}
+
+async function startListening() {
+  // 1. Request mic with acoustic cleanup for clearer dialect capture
+  try {
+    mediaStream = await navigator.mediaDevices.getUserMedia({
+      audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+    });
+  } catch (err) {
+    if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
+      toast("Microphone blocked — allow access in browser settings");
+    } else if (err && err.name === "NotFoundError") {
+      toast("No microphone found on this device");
+    } else {
+      toast("Could not start microphone");
+    }
     return;
   }
-  recog = new SpeechRec();
-  recog.lang = "ms-MY";
-  recog.interimResults = false;
-  recog.maxAlternatives = 3;
 
-  recog.onstart = () => {
-    state.listening = true;
-    $("#btn-mic").classList.add("listening");
-    refreshLabels();
-  };
-  recog.onerror = (e) => {
-    state.listening = false;
-    $("#btn-mic").classList.remove("listening");
-    refreshLabels();
-    if (e.error === "not-allowed" || e.error === "service-not-allowed") {
-      toast("Microphone blocked — allow access in browser settings");
-    } else if (e.error !== "aborted") {
-      toast("Mic error: " + e.error);
-    }
-  };
-  recog.onend = () => {
-    state.listening = false;
-    $("#btn-mic").classList.remove("listening");
-    refreshLabels();
-  };
-  recog.onresult = (ev) => {
-    const text = ev.results[0][0].transcript.trim();
-    if (!text) return;
-    $("#voice-src-text").textContent = text;
-    $("#voice-tgt-text").textContent = "";
-    doTranslateVoice(text);
-  };
+  state.listening = true;
+  spokeAtLeastOnce = false;
+  setMicBusy(true);
+  setMicHint("Listening (Kecek Kelate)...", true);
 
-  try {
-    recog.start();
-  } catch {
-    toast("Could not start microphone");
+  // 2. Web Speech API as live interim preview only (best effort, Chrome)
+  if (SpeechRec) {
+    try {
+      recog = new SpeechRec();
+      recog.lang = "ms-MY";
+      recog.interimResults = true;
+      recog.maxAlternatives = 1;
+      recog.onresult = (ev) => {
+        const interim = Array.from(ev.results)
+          .map((r) => r[0].transcript)
+          .join(" ")
+          .trim();
+        if (interim) $("#voice-src-text").textContent = interim;
+      };
+      recog.onerror = () => {}; // preview only — final result comes from the backend
+      recog.start();
+    } catch { /* preview unavailable, that's fine */ }
   }
+
+  // 3. MediaRecorder capture + silence detection via RMS analysis
+  audioChunks = [];
+  try {
+    mediaRecorder = new MediaRecorder(mediaStream);
+  } catch {
+    toast("Recording not supported in this browser");
+    cleanupRecording();
+    return;
+  }
+  mediaRecorder.ondataavailable = (e) => {
+    if (e.data && e.data.size > 0) audioChunks.push(e.data);
+  };
+  mediaRecorder.onstop = onRecordingStopped;
+  mediaRecorder.start(250);
+
+  // Auto-silence detection: measure mic level, stop after 1.8s of quiet once speech started
+  try {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const source = audioContext.createMediaStreamSource(mediaStream);
+    analyser = audioContext.createAnalyser();
+    analyser.fftSize = 512;
+    source.connect(analyser);
+    const buf = new Float32Array(analyser.fftSize);
+    const checkLevel = () => {
+      if (!state.listening || !analyser) return;
+      analyser.getFloatTimeDomainData(buf);
+      let sum = 0;
+      for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+      const rms = Math.sqrt(sum / buf.length);
+      if (rms > 0.02) {
+        spokeAtLeastOnce = true;
+        clearTimeout(silenceTimer);
+      } else if (spokeAtLeastOnce && !silenceTimer) {
+        silenceTimer = setTimeout(() => stopListening(), SILENCE_STOP_MS);
+      }
+      rafId = requestAnimationFrame(checkLevel);
+    };
+    rafId = requestAnimationFrame(checkLevel);
+  } catch { /* no silence detection; user taps to stop */ }
+
+  maxTimer = setTimeout(() => stopListening(), MAX_RECORDING_MS);
+}
+
+function stopListening() {
+  clearTimeout(silenceTimer);
+  silenceTimer = null;
+  if (mediaRecorder && mediaRecorder.state !== "inactive") {
+    try { mediaRecorder.stop(); } catch {}
+  } else {
+    cleanupRecording();
+  }
+  if (recog) { try { recog.stop(); } catch {} }
+}
+
+function cleanupRecording() {
+  clearTimeout(silenceTimer);
+  clearTimeout(maxTimer);
+  silenceTimer = maxTimer = null;
+  cancelAnimationFrame(rafId);
+  rafId = null;
+  if (mediaStream) {
+    for (const track of mediaStream.getTracks()) track.stop();
+    mediaStream = null;
+  }
+  if (audioContext) {
+    try { audioContext.close(); } catch {}
+    audioContext = null;
+  }
+  analyser = null;
+  mediaRecorder = null;
+  if (recog) { try { recog.abort ? recog.abort() : recog.stop(); } catch {} recog = null; }
+}
+
+async function onRecordingStopped() {
+  cleanupRecording();
+  state.listening = false;
+  setMicBusy(false);
+
+  const blob = new Blob(audioChunks, { type: mediaRecorder ? mediaRecorder.mimeType : "audio/webm" });
+  audioChunks = [];
+  const srcEl = $("#voice-src-text");
+  const tgtEl = $("#voice-tgt-text");
+  const interimText = srcEl.textContent.trim();
+
+  // Too quiet / nothing captured
+  if (!blob.size || blob.size < 2000 || (!spokeAtLeastOnce && !interimText)) {
+    setMicHint("Tap to speak " + LANGS[srcLang()].name, false);
+    toast("Suara kurang jelas, cuba cakap dekat sedikit dengan mikrofon");
+    return;
+  }
+
+  setMicHint("Processing dialect...", true);
+
+  let transcript = null;
+  try {
+    const res = await API.transcribeVoice(blob);
+    transcript = res.transcript;
+  } catch {
+    // Backend AI STT unavailable (not configured / offline) -> fall back to the
+    // Web Speech preview text, which the backend phonetically normalizes.
+    if (interimText && interimText !== "\u00A0") transcript = interimText;
+  }
+
+  if (!transcript) {
+    setMicHint("Tap to speak " + LANGS[srcLang()].name, false);
+    toast("Suara kurang jelas, cuba cakap dekat sedikit dengan mikrofon");
+    return;
+  }
+
+  srcEl.textContent = transcript;
+  tgtEl.textContent = "";
+  setMicHint("Tap to speak " + LANGS[srcLang()].name, false);
+  await doTranslateVoice(transcript);
 }
 
 async function doTranslateVoice(text) {
   try {
-    // speech: true tells the backend the recognizer wrote standard-Malay
-    // spellings, so it maps them back to dialect words before translating
+    // speech: true tells the backend the text came from the mic, so
+    // standard-Malay spellings get mapped back to dialect before translating
     const res = await API.translate(text, state.kelToStd ? "kel_to_std" : "std_to_kel", true);
     $("#voice-tgt-text").textContent = res.translation;
     saveHistory(text, res.translation);
+    if (state.autoSpeak) speak(res.translation);
   } catch {
     toast("Translation failed — is the server running?");
   }
 }
 
-function stopListening() {
-  if (recog) { try { recog.stop(); } catch {} }
-}
-
 $("#btn-mic").addEventListener("click", () => {
-  state.listening ? stopListening() : startListening();
+  if (state.listening) {
+    stopListening();
+  } else {
+    startListening();
+  }
+});
+
+/* Auto-speak toggle: play translated audio after the voice flow */
+$("#btn-autospeak").addEventListener("click", () => {
+  state.autoSpeak = !state.autoSpeak;
+  $("#btn-autospeak").setAttribute("aria-pressed", String(state.autoSpeak));
+  toast(state.autoSpeak ? "Auto-speak on" : "Auto-speak off");
 });
 
 /* ---------- Swaps ---------- */

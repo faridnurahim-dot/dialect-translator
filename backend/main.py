@@ -10,7 +10,7 @@ import os
 from typing import Literal
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -18,6 +18,7 @@ from pydantic import BaseModel, Field
 
 import database as db
 import llm
+import stt
 from translator import translate
 
 load_dotenv()
@@ -79,7 +80,30 @@ else:
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "ai_configured": llm.is_configured()}
+    return {"status": "ok", "ai_configured": llm.is_configured(), "stt_configured": stt.is_configured()}
+
+
+@app.post("/api/transcribe-voice")
+async def api_transcribe_voice(audio: UploadFile = File(...)):
+    """
+    AI transcription tuned for spoken Kelantanese. Receives the MediaRecorder
+    blob (audio/webm or audio/mp4) and returns the Kecek Kelate transcript.
+    """
+    if not stt.is_configured():
+        raise HTTPException(status_code=503, detail="AI speech-to-text is not configured (set STT_API_KEY / STT_BASE_URL)")
+    audio_bytes = await audio.read()
+    if not audio_bytes:
+        raise HTTPException(status_code=400, detail="Audio is empty")
+    if len(audio_bytes) > 15 * 1024 * 1024:
+        raise HTTPException(status_code=413, detail="Recording too long (max 15 MB)")
+    transcript = stt.transcribe_audio(audio_bytes, audio.content_type or "audio/webm")
+    if not transcript:
+        raise HTTPException(status_code=502, detail="Transcription failed upstream")
+    return {
+        "transcript": transcript,
+        "standard": stt.phonetic_to_kelantanese(transcript),
+        "source": "ai",
+    }
 
 
 @app.post("/api/translate", response_model=TranslateResponse)
