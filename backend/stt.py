@@ -166,6 +166,16 @@ def _post_whisper(audio: bytes, content_type: str) -> str | None:
     return response.json().get("text", "").strip() or None
 
 
+def _is_daily_quota_error(error: Exception) -> bool:
+    """True when the 429 body says the per-DAY limit is gone (retrying won't help)."""
+    text = str(getattr(error, "response", None) and error.response.text or error)
+    return "per day limit exceeded" in text or "per day" in text.lower()[:400]
+
+# Models whose free-tier DAILY quota is exhausted; skipped instantly for the
+# rest of the process lifetime so requests fail over without wasted retries
+_daily_exhausted: set[str] = set()
+
+
 def transcribe_audio(audio: bytes, content_type: str) -> str | None:
     """Returns the Kelantanese transcript, or None if STT is unavailable/failed."""
     if not is_configured() or not audio:
@@ -182,6 +192,8 @@ def transcribe_audio(audio: bytes, content_type: str) -> str | None:
     if STT_FALLBACK_MODEL and STT_FALLBACK_MODEL != STT_MODEL:
         models.append(STT_FALLBACK_MODEL)
     for model in models:
+        if model in _daily_exhausted:
+            continue  # daily quota gone: fail over immediately, no retries
         for retry in range(2):  # free tier RPM limit: one quick retry after a 429
             for attempt, args in (
                 (_post_chat_audio, (audio_b64, content_type, model)),
@@ -192,6 +204,10 @@ def transcribe_audio(audio: bytes, content_type: str) -> str | None:
                 except Exception as error:
                     status = getattr(getattr(error, "response", None), "status_code", None)
                     print(f"[stt] {attempt.__name__} ({model}) failed: {error}")
+                    if status == 429 and _is_daily_quota_error(error):
+                        _daily_exhausted.add(model)
+                        print(f"[stt] {model}: daily quota exhausted, failing over")
+                        break
                     if status != 429:
                         break  # non-quota error: next attempt style, not a retry
             else:
