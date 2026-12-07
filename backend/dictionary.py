@@ -21,7 +21,8 @@ from rapidfuzz import fuzz, process
 DATA_FILE = Path(__file__).parent / "data" / "kelantan.json"
 
 MAX_PHRASE_WORDS = 4   # longest phrase we try to match
-FUZZY_MIN_SCORE = 75   # 0-100. Higher = stricter fuzzy matching
+FUZZY_MIN_SCORE = 85   # 0-100. Higher = stricter fuzzy matching. 75 caused
+                       # false matches like "Kota" -> "kotor" (dirty)
 FUZZY_MIN_LENGTH = 4   # don't fuzzy match very short words (too many wrong hits)
 
 DIRECTIONS = ("kel_to_std", "std_to_kel")
@@ -108,7 +109,14 @@ class Dictionary:
 
             # 2) Fuzzy match for a single word
             word = words[i]
-            if len(word) >= FUZZY_MIN_LENGTH:
+            # Proper nouns (capitalized in the original text) must never be
+            # fuzzy-matched: "Kota Bharu" is a place, not "kotor bawah"
+            is_proper = any(
+                original_word[:1].isupper()
+                for original_word in re.findall(r"\S+", text)
+                if original_word.lower() == word
+            )
+            if len(word) >= FUZZY_MIN_LENGTH and not is_proper:
                 best = process.extractOne(
                     word,
                     self.single_words[direction],

@@ -2562,5 +2562,215 @@
     "standard": "saya hendak balik",
     "type": "phrase",
     "verified": false
+  },
+  {
+    "dialect": "ikot",
+    "standard": "ikut",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "dre",
+    "standard": "sahaja",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "pedah",
+    "standard": "pedas",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "kota bharu",
+    "standard": "Kota Bharu",
+    "type": "phrase",
+    "verified": true
+  },
+  {
+    "dialect": "kote bharu",
+    "standard": "Kota Bharu",
+    "type": "phrase",
+    "verified": true
+  },
+  {
+    "dialect": "wakaf baru",
+    "standard": "Wakaf Baru",
+    "type": "phrase",
+    "verified": true
+  },
+  {
+    "dialect": "pantai cinta berahi",
+    "standard": "Pantai Cinta Berahi",
+    "type": "phrase",
+    "verified": true
+  },
+  {
+    "dialect": "dabong",
+    "standard": "Dabong",
+    "type": "phrase",
+    "verified": true
+  },
+  {
+    "dialect": "goreng",
+    "standard": "menggoreng",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "parking",
+    "standard": "letak kereta",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "tambang",
+    "standard": "tambang",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "teksi",
+    "standard": "teksi",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "bas",
+    "standard": "bas",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "segar",
+    "standard": "segar",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "klinik",
+    "standard": "klinik",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "hospital",
+    "standard": "hospital",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "masjid",
+    "standard": "masjid",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "sihat",
+    "standard": "sihat",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "ko",
+    "standard": "ke",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "brapo",
+    "standard": "berapa",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "pogi",
+    "standard": "pergi",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "boyok",
+    "standard": "banjir",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "ilang",
+    "standard": "hilang",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "napok ayaq",
+    "standard": "nampak air",
+    "type": "phrase",
+    "verified": true
+  },
+  {
+    "dialect": "ghawak",
+    "standard": "cepat",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "timbangak",
+    "standard": "panggil",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "kesengsar",
+    "standard": "kemalangan",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "gelak",
+    "standard": "ketawa",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "sesat",
+    "standard": "sesat",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "tolong",
+    "standard": "tolong",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "deh",
+    "standard": "ya",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "pasar",
+    "standard": "pasar",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "sedikit",
+    "standard": "sedikit",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "borak",
+    "standard": "berbual",
+    "type": "word",
+    "verified": true
+  },
+  {
+    "dialect": "pusing",
+    "standard": "belok",
+    "type": "word",
+    "verified": true
   }
 ]
