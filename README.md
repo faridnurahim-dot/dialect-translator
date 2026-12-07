@@ -1,4 +1,4 @@
-# Kelantan Dialect Translator
+<img width="720" height="1280" alt="image" src="https://github.com/user-attachments/assets/0d600e06-6963-406f-814c-f27816b57f52" /># Kelantan Dialect Translator
 
 Tap the mic, speak Kelantanese, and see standard Malay text. Press the swap button to go the other way (standard Malay → Kelantanese). Built for the IlmuCode hackathon.
 
@@ -83,9 +83,9 @@ Every entry in `backend/data/*.json` is a **sample, not checked yet** (`"verifie
 
 | Name | Main area |
 |---|---|
-| (leader) | Backend + Git |
-| (member 2) | Frontend |
-| (member 3) | Data / dictionary |
-| (member 4) | Voice + testing + pitch |
+| AQIL | Backend + leader|
+| ALYA DAMIA | Frontend + feature design|
+| ALIYA PUTRI | Frontend + design |
+| FARID | Backend + git + data |
 
 See [docs/GIT_GUIDE.md](docs/GIT_GUIDE.md) for how we work together with Git.
