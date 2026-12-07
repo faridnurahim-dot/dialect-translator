@@ -60,9 +60,20 @@ class ThemeRequest(BaseModel):
     theme: Literal["light", "dark"]
 
 
-@app.get("/")
-def home():
-    return {"message": "Kelantan translator API is running. Go to /docs to test it."}
+# --- Serve the frontend (frontend/ folder) ---
+FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend")
+
+if os.path.isdir(FRONTEND_DIR):
+    app.mount("/static", StaticFiles(directory=FRONTEND_DIR, html=True), name="static")
+
+    @app.get("/")
+    @app.get("/app")
+    def frontend():
+        return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
+else:
+    @app.get("/")
+    def home():
+        return {"message": "Kelantan translator API is running. Go to /docs to test it."}
 
 
 @app.get("/api/health")
@@ -107,14 +118,3 @@ def api_get_theme(client_id: str):
 @app.put("/api/settings/theme")
 def api_set_theme(request: ThemeRequest):
     return {"theme": db.set_theme(request.client_id, request.theme)}
-
-
-# --- Serve the frontend (frontend/ folder) ---
-FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend")
-
-if os.path.isdir(FRONTEND_DIR):
-    app.mount("/static", StaticFiles(directory=FRONTEND_DIR, html=True), name="static")
-
-    @app.get("/app")
-    def frontend():
-        return FileResponse(os.path.join(FRONTEND_DIR, "index.html"))
