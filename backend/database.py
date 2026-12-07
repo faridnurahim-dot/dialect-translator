@@ -13,7 +13,7 @@ from pathlib import Path
 
 DB_FILE = Path(__file__).parent / "data" / "app.db"
 
-# Seeded once at startup; safe to extend — existing rows keep their ids.
+# Seeded once at startup; safe to extend — missing rows are inserted, existing ones untouched.
 PHRASE_SEED: list[tuple[str, str, str]] = [
     # --- Kedai Makan & Pasar (food & market) ---
     ("food", "Brapo hargo ni?", "Berapa harga ini?"),
@@ -23,12 +23,35 @@ PHRASE_SEED: list[tuple[str, str, str]] = [
     ("food", "Buleh kure lagi ko?", "Boleh kurang harga lagi tak?"),
     ("food", "Khau sokmo sedak!", "Nasi memang sedap!"),
     ("food", "Nok beli ike segar ado?", "Ada ikan segar untuk dijual?"),
+    ("food", "Brapo ghargo goreng?", "Berapa harga goreng?"),
+    ("food", "Agi ghok ulok", "Tambah sedikit lagi (makanan)"),
+    ("food", "Nok minum ayaq sejuk", "Nak minum air sejuk"),
+    ("food", "Ayaq papan sebotol", "Air sirap sebotol"),
+    ("food", "Nok make sini dre", "Makannya di sini sahaja"),
+    ("food", "Bayo ni brapo?", "Yang ini bayar berapa?"),
+    ("food", "Dio toksoh bayo", "Dia tidak perlu bayar"),
+    ("food", "Pungko bungkuih ngok", "Bawa bungkusan itu"),
+    ("food", "Silok ado ko dok?", "Ada cili atau tidak?"),
+    ("food", "Nok sata sepuluh batang", "Nak satay sepuluh cucuk"),
+    ("food", "Kerepok losok sedak tu", "Keropok lekor itu sedap"),
+    ("food", "Ghulai tu pedah dok?", "Gulai itu pedas atau tidak?"),
+    ("food", "Nok kokobuleh ko kuregh", "Nak dicampur atau dikurangkan"),
     # --- Tanya Arah (directions) ---
     ("directions", "Nok gi Kota Bharu ikot mano?", "Nak ke Kota Bharu ikut jalan mana?"),
     ("directions", "Jauh lagi ko tempat ni?", "Jauh lagi ke tempat ini?"),
     ("directions", "Kat mano masjid terdekat?", "Di mana masjid terdekat?"),
     ("directions", "Pusing kana ko kiri?", "Belok kanan atau kiri?"),
     ("directions", "Nok naik teksi, deke ko jauh?", "Nak naik teksi, dekat atau jauh?"),
+    ("directions", "Gi pasar ikot jale gheto", "Pergi ke pasar ikut jalan jambatan"),
+    ("directions", "Ikot jale ni teros samo", "Ikut jalan ini terus sahaja"),
+    ("directions", "Blako sikit, umoh ambo sono", "Undur sedikit, rumah saya di situ"),
+    ("directions", "Bas ke Kote Bharu jom mano?", "Bas ke Kota Bharu berhenti di mana?"),
+    ("directions", "Brapo tambang gi Pantai Cinta Berahi?", "Berapa tambang ke Pantai Cinta Berahi?"),
+    ("directions", "Nok gi Wakaf Baru ikot mano?", "Nak ke Wakaf Baru ikut jalan mana?"),
+    ("directions", "Tempat parking mano luwe?", "Tempat letak kereta mana luas?"),
+    ("directions", "Deke lagi ko dah sano?", "Dekat lagi atau sudah di sana?"),
+    ("directions", "Lalu dabong ko dok?", "Lalui Dabong atau tidak?"),
+    ("directions", "Kito patu mano ni?", "Kita perlu ke arah mana sekarang?"),
     # --- Sapaan & Gurauan (greetings & banter) ---
     ("greetings", "Gapo kaba demo?", "Apa khabar awak?"),
     ("greetings", "Demo sihat ko?", "Awak sihat ke?"),
@@ -36,6 +59,16 @@ PHRASE_SEED: list[tuple[str, str, str]] = [
     ("greetings", "Kemah keming!", "Mantap / terbaik!"),
     ("greetings", "Bereh boh!", "Baik bos / setuju!"),
     ("greetings", "Mu dok ke mano?", "Awak tidak ke mana-mana?"),
+    ("greetings", "Dok gi mano, dudok umoh dre", "Tidak pergi mana, duduk rumah sahaja"),
+    ("greetings", "Wak popo demo?", "Kenapa dengan awak? (gurauan)"),
+    ("greetings", "Demo nok pogi mano ni?", "Awak nak pergi ke mana ni?"),
+    ("greetings", "Ari ni ghang hangat", "Hari ini panas terik"),
+    ("greetings", "Ambo bukak pokedai", "Saya buka kedai"),
+    ("greetings", "Joget saket, badan sakit", "Jangan menari sangat, badan sakit (gurauan)"),
+    ("greetings", "Demo ni, dok bulih dok!", "Awak ni, memang tidak boleh! (bergurau)"),
+    ("greetings", "Nyo ghogo dok mari", "Dia dijemput pun tidak datang"),
+    ("greetings", "Dokde keje gapo hari ni?", "Tiada kerja apa hari ini?"),
+    ("greetings", "Kito make same-sama nanti", "Kita makan bersama nanti"),
     # --- Kecemasan (emergency) ---
     ("emergency", "Tolong kawe sikit", "Tolong saya sebentar"),
     ("emergency", "Kawe sesat jale", "Saya sesat jalan"),
@@ -43,6 +76,15 @@ PHRASE_SEED: list[tuple[str, str, str]] = [
     ("emergency", "Kat mano hospital?", "Di mana hospital?"),
     ("emergency", "Tolong, timbangak ghawak!", "Tolong, panggil dokter cepat!"),
     ("emergency", "Kawe lupo jale ke umoh", "Saya lupa jalan ke rumah"),
+    ("emergency", "Anok kawe ilang!", "Anak saya hilang!"),
+    ("emergency", "Kete bruno jale ni", "Kereta rosak di jalan ini"),
+    ("emergency", "Api! Golok ghawak!", "Kebakaran! Panggil cepat!"),
+    ("emergency", "Ore tak dok kesengsar", "Orang menghadapi kemalangan"),
+    ("emergency", "Tolong ambe ke hospital", "Tolong bawa ke hospital"),
+    ("emergency", "Dio sesak napok!", "Dia sesak nafas!"),
+    ("emergency", "Ujo dale, ayaq boyok!", "Hujan lebat, air banjir!"),
+    ("emergency", "Tolong, dokde pitih nok balo", "Tolong, tiada duit untuk bayar (susah)"),
+    ("emergency", "Kawe dok tawo jale balik", "Saya tidak tahu jalan pulang"),
 ]
 PHRASE_CATEGORIES = {"food", "directions", "greetings", "emergency"}
 
@@ -93,10 +135,13 @@ def init_db() -> None:
             )
             """
         )
-        if conn.execute("SELECT COUNT(*) FROM phrases").fetchone()[0] == 0:
+        # Seed any missing phrases (idempotent: existing rows keep their ids)
+        existing = {r[0] for r in conn.execute("SELECT kelantan FROM phrases")}
+        new_rows = [(c, k, s) for c, k, s in PHRASE_SEED if k not in existing]
+        if new_rows:
             conn.executemany(
                 "INSERT INTO phrases (category, kelantan, standard) VALUES (?, ?, ?)",
-                PHRASE_SEED,
+                new_rows,
             )
 
 
