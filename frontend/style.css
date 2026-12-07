@@ -369,6 +369,125 @@ html[data-theme="dark"] .swap-float { border: 2px solid var(--accent-btn-bg); }
 html[data-theme="dark"] .nav-btn.active { color: #fff; }
 .nav-btn:active { transform: scale(0.9); }
 
+/* ---------- Cultural context pill & card ---------- */
+.context-pill {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.context-pill[hidden], .context-card[hidden] { display: none !important; }
+.context-pill svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--accent-btn-bg); }
+.context-pill:hover { background: var(--surface-card-hover); }
+.context-card {
+  margin-top: 8px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.context-row { display: flex; flex-direction: column; gap: 2px; }
+.context-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.context-value { color: var(--text-primary); font-size: 13px; line-height: 1.45; }
+
+/* ---------- Phrasebook ---------- */
+.phrase-searchbar { margin-top: 14px; margin-bottom: 10px; }
+.pill-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+.pill-bar::-webkit-scrollbar { display: none; }
+.pill {
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pill:hover { background: var(--surface-card-hover); }
+.pill.active {
+  background: var(--accent-btn-bg);
+  color: var(--accent-btn-icon);
+  border-color: transparent;
+}
+.phrase-feed {
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 10px;
+  padding-bottom: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.phrase-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  position: relative;
+  padding-right: 88px;
+}
+.phrase-card:hover { background: var(--surface-card-hover); }
+.phrase-kel {
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+.phrase-std {
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+.phrase-actions {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.phrase-empty {
+  color: var(--text-secondary);
+  text-align: center;
+  margin-top: 60px;
+  font-size: 14px;
+}
+
 /* ---------- Toast ---------- */
 .toast {
   position: absolute;

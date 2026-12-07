@@ -18,6 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 import database as db
+import context_engine
 import llm
 import stt
 from translator import translate
@@ -44,11 +45,18 @@ class TranslateRequest(BaseModel):
     speech: bool = False  # true when text came from the mic (recognizer outputs standard spellings)
 
 
+class ContextNote(BaseModel):
+    tone_level: Literal["Sopan / Umum", "Kawan Rapat / Santai", "Hormat / Orang Tua"]
+    explanation: str
+    alternative_pronoun_tip: str
+
+
 class TranslateResponse(BaseModel):
     translation: str
     matches: list[dict]
     uncertain: list[str]
     source: Literal["ai", "dictionary"]
+    context_note: ContextNote | None = None
 
 
 class HistoryCreate(BaseModel):
@@ -128,12 +136,24 @@ def api_translate(request: TranslateRequest):
     text = request.text.strip()
     if not text:
         raise HTTPException(status_code=400, detail="Text is empty")
-    return translate(text, request.direction, speech=request.speech)
+    result = translate(text, request.direction, speech=request.speech)
+    # Cultural/pronoun register note derived from the ORIGINAL text (dialect
+    # input) or the TRANSLATION (standard->dialect output carries the pronouns)
+    result["context_note"] = context_engine.analyze(
+        text if request.direction == "kel_to_std" else result["translation"]
+    )
+    return result
 
 
 @app.get("/api/history")
 def api_history(limit: int = 200):
     return db.list_history(limit)
+
+
+@app.get("/api/phrases")
+def api_phrases(category: str | None = None):
+    """Quick phrasebook entries, optionally filtered by category key."""
+    return db.list_phrases(category)
 
 
 @app.post("/api/history")

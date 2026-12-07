@@ -1,10 +1,50 @@
 """
-database.py - SQLite persistence for translation history and user settings.
+database.py - SQLite persistence for translation history, phrases, and settings.
 
 One file-based database (data/app.db). Tables:
     history   - every translation (id, source_lang, target_lang, source_text, target_text, created_at)
+    phrases   - seeded quick phrasebook entries (category, kelantan, standard)
     settings  - per-client theme preference (client_id -> theme)
 """
+
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+DB_FILE = Path(__file__).parent / "data" / "app.db"
+
+# Seeded once at startup; safe to extend — existing rows keep their ids.
+PHRASE_SEED: list[tuple[str, str, str]] = [
+    # --- Kedai Makan & Pasar (food & market) ---
+    ("food", "Brapo hargo ni?", "Berapa harga ini?"),
+    ("food", "Brapo rial ni?", "Berapa ringgit ini?"),
+    ("food", "Nok bungkus ko make sini?", "Nak bungkus atau makan di sini?"),
+    ("food", "Kurang manis sikit deh", "Kurangkan manis sedikit ya"),
+    ("food", "Buleh kure lagi ko?", "Boleh kurang harga lagi tak?"),
+    ("food", "Khau sokmo sedak!", "Nasi memang sedap!"),
+    ("food", "Nok beli ike segar ado?", "Ada ikan segar untuk dijual?"),
+    # --- Tanya Arah (directions) ---
+    ("directions", "Nok gi Kota Bharu ikot mano?", "Nak ke Kota Bharu ikut jalan mana?"),
+    ("directions", "Jauh lagi ko tempat ni?", "Jauh lagi ke tempat ini?"),
+    ("directions", "Kat mano masjid terdekat?", "Di mana masjid terdekat?"),
+    ("directions", "Pusing kana ko kiri?", "Belok kanan atau kiri?"),
+    ("directions", "Nok naik teksi, deke ko jauh?", "Nak naik teksi, dekat atau jauh?"),
+    # --- Sapaan & Gurauan (greetings & banter) ---
+    ("greetings", "Gapo kaba demo?", "Apa khabar awak?"),
+    ("greetings", "Demo sihat ko?", "Awak sihat ke?"),
+    ("greetings", "Lamo dok jupo, wat gapo loni?", "Lama tak jumpa, buat apa sekarang?"),
+    ("greetings", "Kemah keming!", "Mantap / terbaik!"),
+    ("greetings", "Bereh boh!", "Baik bos / setuju!"),
+    ("greetings", "Mu dok ke mano?", "Awak tidak ke mana-mana?"),
+    # --- Kecemasan (emergency) ---
+    ("emergency", "Tolong kawe sikit", "Tolong saya sebentar"),
+    ("emergency", "Kawe sesat jale", "Saya sesat jalan"),
+    ("emergency", "Kat mano klinik?", "Di mana klinik?"),
+    ("emergency", "Kat mano hospital?", "Di mana hospital?"),
+    ("emergency", "Tolong, timbangak ghawak!", "Tolong, panggil dokter cepat!"),
+    ("emergency", "Kawe lupo jale ke umoh", "Saya lupa jalan ke rumah"),
+]
+PHRASE_CATEGORIES = {"food", "directions", "greetings", "emergency"}
 
 import sqlite3
 from datetime import datetime, timezone
@@ -43,6 +83,21 @@ def init_db() -> None:
             )
             """
         )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS phrases (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                category TEXT NOT NULL,
+                kelantan TEXT NOT NULL,
+                standard TEXT NOT NULL
+            )
+            """
+        )
+        if conn.execute("SELECT COUNT(*) FROM phrases").fetchone()[0] == 0:
+            conn.executemany(
+                "INSERT INTO phrases (category, kelantan, standard) VALUES (?, ?, ?)",
+                PHRASE_SEED,
+            )
 
 
 def _iso_now() -> str:
@@ -80,6 +135,20 @@ def clear_history() -> int:
     with get_conn() as conn:
         cur = conn.execute("DELETE FROM history")
         return cur.rowcount
+
+
+# --- Phrasebook ---
+
+def list_phrases(category: str | None = None) -> list[dict]:
+    """All phrasebook entries, optionally filtered by category key."""
+    with get_conn() as conn:
+        if category and category in PHRASE_CATEGORIES:
+            rows = conn.execute(
+                "SELECT * FROM phrases WHERE category = ? ORDER BY id", (category,)
+            ).fetchall()
+        else:
+            rows = conn.execute("SELECT * FROM phrases ORDER BY id").fetchall()
+        return [dict(r) for r in rows]
 
 
 # --- Settings ---

@@ -28,6 +28,9 @@ const API = {
       body: JSON.stringify(entry),
     }).then(r => r.json()),
   deleteHistory: (id) => fetch("/api/history/" + id, { method: "DELETE" }),
+  phrases: (category) =>
+    fetch("/api/phrases" + (category ? "?category=" + encodeURIComponent(category) : ""))
+      .then(r => r.json()),
   getTheme: (clientId) =>
     fetch("/api/settings/theme?client_id=" + encodeURIComponent(clientId)).then(r => r.json()),
   setTheme: (clientId, theme) =>
@@ -41,10 +44,12 @@ const API = {
 /* ---------- State ---------- */
 const state = {
   kelToStd: true, // direction of the current view
-  screen: "voice", // voice | chat | history
+  screen: "voice", // voice | chat | history | phrases
   returnScreen: "voice",
   listening: false,
   lastVoice: null, // { sourceLang, targetLang, sourceText, targetText }
+  phraseCategory: "", // active phrasebook filter ("": Semua)
+  phraseQuery: "", // active phrasebook search text
 };
 
 const CLIENT_ID = (() => {
@@ -98,25 +103,32 @@ const screens = {
   voice: $("#screen-voice"),
   chat: $("#screen-chat"),
   history: $("#screen-history"),
+  phrases: $("#screen-phrases"),
 };
 
 function showScreen(name) {
   for (const [key, el] of Object.entries(screens)) el.hidden = key !== name;
   state.screen = name;
   if (name === "history") loadHistory();
-  if (name !== "history") state.returnScreen = name;
+  if (name === "phrases") loadPhrases();
+  if (name !== "history" && name !== "phrases") state.returnScreen = name;
   updateNav();
 }
 
 function updateNav() {
-  const active = state.screen === "history" ? state.returnScreen : state.screen;
+  const active =
+    state.screen === "history" || state.screen === "phrases"
+      ? state.returnScreen
+      : state.screen;
   const pairs = [
     ["nav-voice", "voice"], ["nav-chat", "chat"],
     ["nav-voice-2", "voice"], ["nav-chat-2", "chat"],
     ["nav-voice-3", "voice"], ["nav-chat-3", "chat"],
+    ["nav-voice-4", "voice"], ["nav-chat-4", "chat"],
   ];
   for (const [id, name] of pairs) {
-    document.getElementById(id).classList.toggle("active", name === active);
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle("active", name === active);
   }
 }
 
@@ -197,11 +209,27 @@ document.addEventListener("click", (e) => {
       .catch(() => toast("Copy failed"));
     return;
   }
+  const copyBtn2 = e.target.closest("[data-copy-id]");
+  if (copyBtn2) {
+    const text = document.getElementById(copyBtn2.dataset.copyId).textContent.trim();
+    if (!text) return toast("Nothing to copy");
+    navigator.clipboard.writeText(text)
+      .then(() => toast("Copied!"))
+      .catch(() => toast("Copy failed"));
+    return;
+  }
   const speakBtn = e.target.closest("[data-speak]");
   if (speakBtn) {
     const text = document.getElementById(speakBtn.dataset.speak).textContent.trim();
     if (!text) return toast("Nothing to play");
     speak(text, speakBtn);
+    return;
+  }
+  const speakBtn2 = e.target.closest("[data-speak-id]");
+  if (speakBtn2) {
+    const text = document.getElementById(speakBtn2.dataset.speakId).textContent.trim();
+    if (!text) return toast("Nothing to play");
+    speak(text, speakBtn2);
   }
 });
 
@@ -210,15 +238,18 @@ async function doTranslate(text, target) {
   // target: { srcEl, tgtEl } elements to fill
   target.srcEl.textContent = text;
   target.tgtEl.textContent = "";
+  showContextNote("chat", null);
   const btn = $("#btn-send");
   btn.disabled = true;
   btn.classList.add("loading");
   try {
     const res = await API.translate(text, state.kelToStd ? "kel_to_std" : "std_to_kel");
     target.tgtEl.textContent = res.translation;
+    showContextNote("chat", res.context_note);
     saveHistory(text, res.translation);
   } catch (err) {
     target.tgtEl.textContent = "";
+    showContextNote("chat", null);
     toast("Translation failed — is the server running?");
   } finally {
     btn.disabled = false;
@@ -509,13 +540,16 @@ async function onRecordingStopped() {
 }
 
 async function doTranslateVoice(text) {
+  showContextNote("voice", null);
   try {
     // speech: true tells the backend the text came from the mic, so
     // standard-Malay spellings get mapped back to dialect before translating
     const res = await API.translate(text, state.kelToStd ? "kel_to_std" : "std_to_kel", true);
     $("#voice-tgt-text").textContent = res.translation;
+    showContextNote("voice", res.context_note);
     saveHistory(text, res.translation);
   } catch {
+    showContextNote("voice", null);
     toast("Translation failed — is the server running?");
   }
 }
@@ -527,6 +561,151 @@ $("#btn-mic").addEventListener("click", () => {
     startListening();
   }
 });
+
+/* ---------- Cultural context note ---------- */
+const CONTEXT_CARD_MAX = { voice: false, chat: false }; // pill -> expanded card
+
+function showContextNote(screenName, note) {
+  const pill = document.getElementById("context-pill-" + screenName);
+  const card = document.getElementById("context-card-" + screenName);
+  if (!pill || !card) return;
+  if (!note) {
+    pill.hidden = true;
+    card.hidden = true;
+    return;
+  }
+  const tone = note.tone_level || "";
+  document.getElementById("context-pill-" + screenName + "-text").textContent =
+    "Konteks: " + tone;
+  document.getElementById("ctx-" + screenName + "-tone").textContent = tone;
+  document.getElementById("ctx-" + screenName + "-expl").textContent = note.explanation || "";
+  document.getElementById("ctx-" + screenName + "-tip").textContent =
+    note.alternative_pronoun_tip || "";
+  card.hidden = !CONTEXT_CARD_MAX[screenName]; // keep previous expanded state
+  pill.hidden = false;
+}
+
+for (const name of ["voice", "chat"]) {
+  const pill = document.getElementById("context-pill-" + name);
+  const card = document.getElementById("context-card-" + name);
+  pill.addEventListener("click", () => {
+    CONTEXT_CARD_MAX[name] = !CONTEXT_CARD_MAX[name];
+    card.hidden = !CONTEXT_CARD_MAX[name];
+  });
+}
+
+/* ---------- Phrasebook (Buku Frasa) ---------- */
+const PHRASE_CAT_NAMES = {
+  food: "Kedai Makan & Pasar",
+  directions: "Tanya Arah",
+  greetings: "Sapaan & Gurauan",
+  emergency: "Kecemasan",
+};
+
+async function loadPhrases() {
+  const feed = $("#phrase-feed");
+  feed.innerHTML = '<div class="phrase-empty">Loading...</div>';
+  let items = [];
+  try {
+    items = await API.phrases(state.phraseCategory || undefined);
+  } catch {
+    feed.innerHTML = '<div class="phrase-empty">Gagal memuatkan frasa.</div>';
+    return;
+  }
+  const q = state.phraseQuery.trim().toLowerCase();
+  if (q) {
+    items = items.filter(
+      (p) =>
+        p.kelantan.toLowerCase().includes(q) || p.standard.toLowerCase().includes(q)
+    );
+  }
+  if (!items.length) {
+    feed.innerHTML = '<div class="phrase-empty">Tiada frasa dijumpai.</div>';
+    return;
+  }
+  feed.innerHTML = "";
+  for (const p of items) {
+    const card = document.createElement("div");
+    card.className = "phrase-card";
+    const kel = document.createElement("div");
+    kel.className = "phrase-kel";
+    kel.textContent = p.kelantan;
+    const std = document.createElement("div");
+    std.className = "phrase-std";
+    std.textContent = p.standard;
+    const cat = document.createElement("div");
+    cat.className = "phrase-std";
+    cat.style.fontSize = "11px";
+    cat.textContent = PHRASE_CAT_NAMES[p.category] || "";
+    const actions = document.createElement("div");
+    actions.className = "phrase-actions";
+    // speaker + copy reuse the existing delegated mini-btn handlers
+    const speak = document.createElement("button");
+    speak.className = "mini-btn";
+    speak.dataset.speakId = "phrase-tts-" + p.id;
+    speak.setAttribute("aria-label", "Play audio");
+    speak.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19V5Z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></svg>';
+    const copy = document.createElement("button");
+    copy.className = "mini-btn";
+    copy.dataset.copyId = "phrase-copy-" + p.id;
+    copy.setAttribute("aria-label", "Copy");
+    copy.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+    // hidden text nodes for the shared TTS/copy handlers to read
+    const ttsTarget = document.createElement("div");
+    ttsTarget.id = "phrase-tts-" + p.id;
+    ttsTarget.hidden = true;
+    ttsTarget.textContent = p.kelantan;
+    const copyTarget = document.createElement("div");
+    copyTarget.id = "phrase-copy-" + p.id;
+    copyTarget.hidden = true;
+    copyTarget.textContent = p.kelantan;
+    actions.append(speak, copy);
+    card.append(kel, std, cat, actions, ttsTarget, copyTarget);
+    card.addEventListener("click", (e) => {
+      if (e.target.closest(".mini-btn")) return; // buttons handle themselves
+      // load the phrase into the main translator view
+      const view = state.returnScreen === "chat" ? "chat" : "voice";
+      state.kelToStd = true;
+      if (view === "voice") {
+        $("#voice-src-text").textContent = p.kelantan;
+        $("#voice-tgt-text").textContent = "";
+      } else {
+        $("#chat-src-text").textContent = p.kelantan;
+        $("#chat-tgt-text").textContent = "";
+      }
+      refreshLabels();
+      showScreen(view);
+      toast("Frasa dimuatkan — tekan hantar untuk terjemah");
+      if (view === "chat") doTranslate(p.kelantan, { srcEl: $("#chat-src-text"), tgtEl: $("#chat-tgt-text") });
+    });
+    feed.appendChild(card);
+  }
+}
+
+$("#phrase-pills").addEventListener("click", (e) => {
+  const pill = e.target.closest(".pill");
+  if (!pill) return;
+  for (const el of document.querySelectorAll("#phrase-pills .pill")) {
+    el.classList.toggle("active", el === pill);
+  }
+  state.phraseCategory = pill.dataset.cat || "";
+  loadPhrases();
+});
+
+$("#btn-phrase-search").addEventListener("click", () => {
+  state.phraseQuery = $("#phrase-search").value;
+  loadPhrases();
+});
+$("#phrase-search").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    state.phraseQuery = $("#phrase-search").value;
+    loadPhrases();
+  }
+});
+
+$("#btn-back-phrases").addEventListener("click", () => showScreen(state.returnScreen || "voice"));
+$("#btn-phrases-voice").addEventListener("click", () => showScreen("phrases"));
+$("#btn-phrases-chat").addEventListener("click", () => showScreen("phrases"));
 
 /* ---------- Swaps ---------- */
 function swapVoice() {
