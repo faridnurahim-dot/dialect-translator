@@ -28,6 +28,15 @@ LLM_API_KEY = os.getenv("LLM_API_KEY", "").strip()
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "").strip().rstrip("/")
 LLM_MODEL = os.getenv("LLM_MODEL", "").strip()
 LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT_SECONDS", "20"))
+# Optional HTTPS proxy relay for providers that geo-block cloud-server IPs
+# (e.g. Gemini returning "User location is not supported" from Render).
+# Set AI_PROXY_URL in the environment to route all AI traffic through it.
+AI_PROXY_URL = os.getenv("AI_PROXY_URL", "").strip() or None
+
+
+def ai_client() -> httpx.Client:
+    """Shared client used for every provider call (STT imports this too)."""
+    return httpx.Client(proxy=AI_PROXY_URL, timeout=max(LLM_TIMEOUT, 30))
 
 EXAMPLES_FILE = Path(__file__).parent / "data" / "examples.json"
 MAX_EXAMPLES = 10
@@ -84,16 +93,16 @@ Text: {text}"""
 
 def _call_provider(prompt: str) -> str:
     """Calls an OpenAI-compatible chat endpoint and returns the reply text."""
-    response = httpx.post(
-        f"{LLM_BASE_URL}/chat/completions",
-        headers={"Authorization": f"Bearer {LLM_API_KEY}"},
-        json={
-            "model": LLM_MODEL,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0.2,
-        },
-        timeout=LLM_TIMEOUT,
-    )
+    with ai_client() as client:
+        response = client.post(
+            f"{LLM_BASE_URL}/chat/completions",
+            headers={"Authorization": f"Bearer {LLM_API_KEY}"},
+            json={
+                "model": LLM_MODEL,
+                "messages": [{"role": "user", "content": prompt}],
+                "temperature": 0.2,
+            },
+        )
     if response.status_code != 200:
         # log the provider's actual error so Render logs show the real reason
         print(f"[llm] provider HTTP {response.status_code}: {response.text[:500]}")

@@ -121,25 +121,27 @@ Rules:
 
 def _post_chat_audio(audio_b64: str, content_type: str, model: str) -> str | None:
     """Multimodal chat endpoint with inline base64 audio."""
+    from llm import ai_client
+
     fmt = "webm" if "webm" in content_type else ("mp4" if "mp4" in content_type else "wav")
-    response = httpx.post(
-        f"{STT_BASE_URL}/chat/completions",
-        headers={"Authorization": f"Bearer {STT_API_KEY}"},
-        json={
-            "model": model,
-            "messages": [
-                {
-                    "role": "user",
-                    "content": [
-                        {"type": "text", "text": _build_prompt()},
-                        {"type": "input_audio", "input_audio": {"data": audio_b64, "format": fmt}},
-                    ],
-                }
-            ],
-            "temperature": 0,
-        },
-        timeout=STT_TIMEOUT,
-    )
+    with ai_client() as client:
+        response = client.post(
+            f"{STT_BASE_URL}/chat/completions",
+            headers={"Authorization": f"Bearer {STT_API_KEY}"},
+            json={
+                "model": model,
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": [
+                            {"type": "text", "text": _build_prompt()},
+                            {"type": "input_audio", "input_audio": {"data": audio_b64, "format": fmt}},
+                        ],
+                    }
+                ],
+                "temperature": 0,
+            },
+        )
     if response.status_code != 200:
         # log Gemini's actual error so failures are diagnosable in Render logs
         print(f"[stt] chat audio HTTP {response.status_code} ({model}): {response.text[:500]}")
@@ -149,19 +151,21 @@ def _post_chat_audio(audio_b64: str, content_type: str, model: str) -> str | Non
 
 def _post_whisper(audio: bytes, content_type: str) -> str | None:
     """Whisper-style multipart /audio/transcriptions endpoint (fallback)."""
+    from llm import ai_client
+
     ext = "webm" if "webm" in content_type else ("mp4" if "mp4" in content_type else "webm")
-    response = httpx.post(
-        f"{STT_BASE_URL}/audio/transcriptions",
-        headers={"Authorization": f"Bearer {STT_API_KEY}"},
-        files={"file": (f"speech.{ext}", audio, content_type)},
-        data={
-            "model": STT_MODEL,
-            "language": "ms",
-            "prompt": _build_prompt(),
-            "temperature": "0",
-        },
-        timeout=STT_TIMEOUT,
-    )
+    with ai_client() as client:
+        response = client.post(
+            f"{STT_BASE_URL}/audio/transcriptions",
+            headers={"Authorization": f"Bearer {STT_API_KEY}"},
+            files={"file": (f"speech.{ext}", audio, content_type)},
+            data={
+                "model": STT_MODEL,
+                "language": "ms",
+                "prompt": _build_prompt(),
+                "temperature": "0",
+            },
+        )
     response.raise_for_status()
     return response.json().get("text", "").strip() or None
 
