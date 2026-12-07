@@ -124,10 +124,12 @@ html[data-theme="light"] .phone { background: var(--bg-gradient); }
 }
 .brand-name {
   color: var(--text-primary);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 800;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.06em;
 }
+.brand-name-accent { color: var(--text-primary); }
+html[data-theme="dark"] .brand-name-accent { color: var(--accent-btn-bg); }
 
 html[data-theme="light"] .icon-sun { display: none; }
 html[data-theme="light"] .icon-moon { display: block; }
