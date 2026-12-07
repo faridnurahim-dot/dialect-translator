@@ -180,13 +180,12 @@ _daily_exhausted: set[str] = set()
 # to the browser recognizer instead of sending audio into another dead wait
 _stt_cooldown_until = 0.0
 STT_COOLDOWN_SECONDS = 15.0
+_last_stt_error = "none"  # short reason of the most recent total failure (diagnostics)
 
 
 def stt_available() -> bool:
     """False while STT is cooling down after a total failure."""
     return is_configured() and time.time() >= _stt_cooldown_until
-
-
 def transcribe_audio(audio: bytes, content_type: str) -> str | None:
     """Returns the Kelantanese transcript, or None if STT is unavailable/failed."""
     if not is_configured() or not audio:
@@ -215,6 +214,9 @@ def transcribe_audio(audio: bytes, content_type: str) -> str | None:
                 except Exception as error:
                     status = getattr(getattr(error, "response", None), "status_code", None)
                     print(f"[stt] {attempt.__name__} ({model}) failed: {error}")
+                    global _last_stt_error
+                    body = str(getattr(error, "response", None) and error.response.text or error)
+                    _last_stt_error = f"{attempt.__name__}({model}) HTTP {status}: {body[:180]}"
                     if status == 429 and _is_daily_quota_error(error):
                         _daily_exhausted.add(model)
                         print(f"[stt] {model}: daily quota exhausted, failing over")
@@ -228,6 +230,11 @@ def transcribe_audio(audio: bytes, content_type: str) -> str | None:
     global _stt_cooldown_until
     _stt_cooldown_until = time.time() + STT_COOLDOWN_SECONDS
     return None
+
+
+def last_error() -> str:
+    """Short reason of the most recent total STT failure (for diagnostics)."""
+    return _last_stt_error
 
 
 def _ensure_wav(audio: bytes, content_type: str) -> tuple[bytes | None, str]:
