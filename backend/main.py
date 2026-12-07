@@ -11,6 +11,7 @@ from typing import Literal
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -104,7 +105,12 @@ async def api_transcribe_voice(request: Request, audio: UploadFile | None = File
         raise HTTPException(status_code=400, detail="Audio is empty")
     if len(audio_bytes) > 15 * 1024 * 1024:
         raise HTTPException(status_code=413, detail="Recording too long (max 15 MB)")
-    transcript = stt.transcribe_audio(audio_bytes, content_type or "audio/webm")
+    # transcribe_audio does blocking httpx calls, so it must run in a worker
+    # thread; awaiting it directly would freeze the event loop and make every
+    # other request (health check, translate, static files) hang behind it
+    transcript = await run_in_threadpool(
+        stt.transcribe_audio, audio_bytes, content_type or "audio/webm"
+    )
     if not transcript:
         raise HTTPException(status_code=502, detail="Transcription failed upstream")
     return {

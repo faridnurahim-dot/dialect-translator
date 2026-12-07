@@ -281,9 +281,15 @@ function resetMicUI() {
 async function startListening() {
   if (state.listening) return; // already recording — ignore double taps
 
+  // If TTS is playing (or was just played), stop it first: on Android Chrome
+  // speechSynthesis holds the audio route and can silence the mic capture
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  if (currentSpeakBtn) currentSpeakBtn.classList.remove("speaking");
+
   // 1. Request mic with acoustic cleanup for clearer dialect capture
+  let stream;
   try {
-    mediaStream = await navigator.mediaDevices.getUserMedia({
+    stream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
     });
   } catch (err) {
@@ -299,6 +305,15 @@ async function startListening() {
     }
     return;
   }
+
+  // state.listening is set BEFORE the getUserMedia await; a fast double-tap
+  // re-enters this function while the first call is still awaiting permission
+  // and would otherwise open a second stream that keeps holding the mic
+  if (state.listening) {
+    for (const track of stream.getTracks()) track.stop();
+    return;
+  }
+  mediaStream = stream;
 
   state.listening = true;
   spokeAtLeastOnce = false;
