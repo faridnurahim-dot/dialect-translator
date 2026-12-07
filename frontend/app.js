@@ -147,22 +147,37 @@ function toast(msg) {
 
 /* ---------- TTS ---------- */
 let currentSpeakBtn = null;
+let cachedVoices = []; // getVoices() is empty until voices load asynchronously
+
+function loadVoices() {
+  cachedVoices = speechSynthesis.getVoices();
+}
+if ("speechSynthesis" in window) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices; // Chrome fires this when ready
+}
+
 function speak(text, btn) {
   if (!("speechSynthesis" in window)) {
     toast("Speech not supported");
+    return;
+  }
+  if (!text) {
+    toast("Nothing to play");
     return;
   }
   speechSynthesis.cancel();
   if (currentSpeakBtn) currentSpeakBtn.classList.remove("speaking");
 
   const u = new SpeechSynthesisUtterance(text);
-  const voices = speechSynthesis.getVoices();
+  // Prefer a Malay voice; fall back to Indonesian (close phonetics), then any
   const msVoice =
-    voices.find((v) => v.lang?.toLowerCase() === "ms-my") ||
-    voices.find((v) => v.lang?.toLowerCase().startsWith("ms"));
+    cachedVoices.find((v) => v.lang?.toLowerCase() === "ms-my") ||
+    cachedVoices.find((v) => v.lang?.toLowerCase().startsWith("ms")) ||
+    cachedVoices.find((v) => v.lang?.toLowerCase().startsWith("id"));
   if (msVoice) u.voice = msVoice;
   u.lang = msVoice ? msVoice.lang : "ms-MY";
-  u.rate = 0.95;
+  u.rate = 0.9; // slightly slower helps dialect words stay clear
 
   if (btn) {
     btn.classList.add("speaking");
@@ -604,8 +619,6 @@ for (const id of ["nav-chat", "nav-chat-2", "nav-chat-3"]) {
 initTheme();
 refreshLabels();
 updateNav();
-// Warm up TTS voice list (some browsers load it async)
-if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
 
 /* PWA service worker */
 if ("serviceWorker" in navigator) {
