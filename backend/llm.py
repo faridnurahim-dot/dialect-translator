@@ -94,6 +94,9 @@ def _call_provider(prompt: str) -> str:
         },
         timeout=LLM_TIMEOUT,
     )
+    if response.status_code != 200:
+        # log the provider's actual error so Render logs show the real reason
+        print(f"[llm] provider HTTP {response.status_code}: {response.text[:500]}")
     response.raise_for_status()
     return response.json()["choices"][0]["message"]["content"]
 
