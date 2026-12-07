@@ -110,6 +110,25 @@ html[data-theme="light"] .phone { background: var(--bg-gradient); }
 .icon-btn svg { width: 26px; height: 26px; }
 .icon-btn:active { transform: scale(0.9); }
 
+/* ---------- Brand wordmark (topbar center) ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.brand-name {
+  color: var(--text-primary);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
 html[data-theme="light"] .icon-sun { display: none; }
 html[data-theme="light"] .icon-moon { display: block; }
 html[data-theme="dark"] .icon-moon { display: none; }

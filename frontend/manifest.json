@@ -1,6 +1,6 @@
 {
-  "name": "Kelantanese Translator",
-  "short_name": "Kelantan",
+  "name": "Kelantanify",
+  "short_name": "Kelantanify",
   "description": "Bidirectional Kelantanese Dialect <-> Standard Malay translator",
   "start_url": "/app",
   "display": "standalone",
